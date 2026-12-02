@@ -4,7 +4,7 @@ import MediaPlaceholder from './MediaPlaceholder.astro';
 interface Props { item: CaseStudy; index?: number }
 const { item } = Astro.props;
 ---
-<a class="card" href={`/cases/${item.slug}/`} draggable="false">
+<a class="card" href={`${import.meta.env.BASE_URL}cases/${item.slug}/`} draggable="false">
   <div class="frame">
     <div class="screen">
       {item.cover

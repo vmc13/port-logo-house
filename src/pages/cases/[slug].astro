@@ -14,7 +14,7 @@ const { item, prev, next } = Astro.props;
 <Base title={item.title} description={item.summary}>
   <article class="case" data-theme="light">
     <header class="top container">
-      <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/cases/">Cases</a> <span aria-hidden="true">/</span> <span aria-current="page">{item.title}</span></nav>
+      <nav class="crumb" aria-label="Você está em"><a href={import.meta.env.BASE_URL}>Início</a> <span aria-hidden="true">/</span> <a href={`${import.meta.env.BASE_URL}cases/`}>Cases</a> <span aria-hidden="true">/</span> <span aria-current="page">{item.title}</span></nav>
       <h1 class="section-title reveal">{item.title}</h1>
       <p class="sum reveal" style="--i:1">{item.summary}</p>
     </header>
@@ -46,9 +46,9 @@ const { item, prev, next } = Astro.props;
       </section>
 
       <nav class="pn" aria-label="Navegação entre cases">
-        <a href={`/cases/${prev.slug}/`} rel="prev"><small>Anterior</small><span>{prev.title}</span></a>
-        <a href="/cases/" class="all">Todos os cases</a>
-        <a href={`/cases/${next.slug}/`} rel="next" class="nx"><small>Próximo</small><span>{next.title}</span></a>
+        <a href={`${import.meta.env.BASE_URL}cases/${prev.slug}/`} rel="prev"><small>Anterior</small><span>{prev.title}</span></a>
+        <a href={`${import.meta.env.BASE_URL}cases/`} class="all">Todos os cases</a>
+        <a href={`${import.meta.env.BASE_URL}cases/${next.slug}/`} rel="next" class="nx"><small>Próximo</small><span>{next.title}</span></a>
       </nav>
     </div>
   </article>

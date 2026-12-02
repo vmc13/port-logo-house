@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 ---
 <header class="masthead" id="masthead">
   <div class="bar">
-    <a class="brand" href="/" aria-label="Logo House — início"><Logo /></a>
+    <a class="brand" href={import.meta.env.BASE_URL} aria-label="Logo House — início"><Logo /></a>
     <nav class="topnav" aria-label="Principal">
       {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <a class="cta-link" href={site.cta.href}>{site.cta.label}</a>

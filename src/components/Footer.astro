@@ -18,10 +18,10 @@ const year = new Date().getFullYear();
       </div>
     )}
     <div class="bottom">
-      <a href="/" aria-label="Logo House — início"><Logo size={26} /></a>
+      <a href={import.meta.env.BASE_URL} aria-label="Logo House — início"><Logo size={26} /></a>
       <nav aria-label="Rodapé">
         {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a href="/cases/">Todos os cases</a>
+        <a href={`${import.meta.env.BASE_URL}cases/`}>Todos os cases</a>
         <a href={site.cta.href}>Orçamento</a>
         <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (abre em nova aba)</span></a>
         {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}

@@ -4,7 +4,7 @@ interface Props { label?: string; ratio?: string; tone?: number }
 const { label = 'Mídia pendente', ratio, tone = 0 } = Astro.props;
 ---
 <div class="ph" role="img" aria-label={`Espaço reservado: ${label}`} data-placeholder style={`${ratio ? `aspect-ratio:${ratio};` : ''}--tone:${tone}deg`}>
-  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3 3 14.2V29h26V14.2L16 3Z" /></svg>
+  <svg viewBox="150 105 530 635" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M170 295 490 125 660 210V720L490 610H170ZM290 365V495H540L625 550V320L490 255Z" /></svg>
   <span>{label}</span>
 </div>
 <style>

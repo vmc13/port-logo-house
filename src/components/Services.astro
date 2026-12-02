@@ -30,7 +30,7 @@ import MediaPlaceholder from './MediaPlaceholder.astro';
         <div class="layer default is-on" data-layer="default">
           <MediaPlaceholder label="Vídeo padrão das soluções" />
           <video class="vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-default-video>
-            <source src="/assets/video/solucoes-loop.mp4" type="video/mp4" />
+            <source src={`${import.meta.env.BASE_URL}assets/video/solucoes-loop.mp4`} type="video/mp4" />
           </video>
         </div>
         {services.map((s, i) => (

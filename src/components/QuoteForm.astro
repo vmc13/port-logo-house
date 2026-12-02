@@ -39,7 +39,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || (import.meta.env.DEV ? 
     <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 22 3l-6 18-4-7-8-2Z" /></svg>
     <h2 class="section-title">Solicitação enviada.</h2>
     <p class="section-lede">Obrigado! Recebemos o seu briefing e retornamos em breve com os próximos passos.</p>
-    <p><a class="btn btn-glass" href="/">Voltar ao início</a></p>
+    <p><a class="btn btn-glass" href={import.meta.env.BASE_URL}>Voltar ao início</a></p>
   </div>
   <p class="alt">Prefere falar direto? <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram {site.instagramHandle}</a>{site.whatsapp && <> · <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}{site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}</p>
 </div>

@@ -1,4 +1,5 @@
 // Dados globais. Edite aqui; nada é buscado de fora.
+const B = import.meta.env.BASE_URL;
 export const site = {
   name: 'Logo House',
   tagline: 'Criando marcas autênticas',
@@ -9,13 +10,13 @@ export const site = {
   email: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
   whatsapp: import.meta.env.PUBLIC_WHATSAPP || '',
   nav: [
-    { label: 'Cases', href: '/#cases' },
-    { label: 'Soluções', href: '/#solucoes' },
-    { label: 'Sobre', href: '/#sobre' },
+    { label: 'Cases', href: `${B}#cases` },
+    { label: 'Soluções', href: `${B}#solucoes` },
+    { label: 'Sobre', href: `${B}#sobre` },
   ],
-  cta: { label: 'Orçamento', href: '/orcamento/' },
+  cta: { label: 'Orçamento', href: `${B}orcamento/` },
   // Vídeo da intro (logo animado, sem áudio). Se o arquivo não existir, entra a animação CSS provisória.
-  introVideo: { src: '/assets/video/logo-intro.mp4', poster: '/assets/img/logo-intro-poster.jpg' },
+  introVideo: { src: `${B}assets/video/logo-intro.mp4`, poster: `${B}assets/img/logo-intro-poster.jpg` },
   // Textura do hero. null = fundo provisório em CSS.
   heroImage: null as string | null,
   // Imagem da seção Sobre. null = placeholder.
