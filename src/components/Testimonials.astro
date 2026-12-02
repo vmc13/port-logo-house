@@ -1,0 +1,35 @@
+---
+import { testimonials, testimonialsHead } from '../data/testimonials';
+import Marquee from './Marquee.astro';
+---
+{testimonials.length > 0 && (
+  <section class="testi" id="depoimentos" data-theme="light" aria-labelledby="testi-title">
+    <div class="container head">
+      <h2 id="testi-title" class="reveal">{testimonialsHead.title}</h2>
+      <p class="reveal" style="--i:1">{testimonialsHead.text}</p>
+    </div>
+    <Marquee label="Depoimentos de clientes" speed={32} speedMobile={24} class="testi-marquee">
+      {testimonials.map((t) => (
+        <li class="t-card">
+          <figure>
+            <blockquote><p>{t.quote}</p></blockquote>
+            <figcaption><strong>{t.author}</strong><span>{t.role}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </Marquee>
+  </section>
+)}
+<style>
+  .testi { background: var(--light-bg); color: var(--light-fg); padding-block: var(--section-y); overflow: hidden; --marquee-gap: 1.4rem; }
+  .head { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  h2 { font-weight: 400; font-size: var(--fs-h1); line-height: 1.04; color: #111; margin-bottom: 1.2rem; letter-spacing: -0.01em; max-width: 16em; }
+  .head p { color: var(--light-soft); max-width: 56ch; font-size: var(--fs-lede); }
+  .testi :global(.marquee .viewport) { padding-block: 1rem; }
+  .t-card { width: clamp(280px, 28vw, 380px); }
+  .t-card:nth-child(even) { margin-top: 2rem; } /* ritmo em zigue-zague */
+  figure { margin: 0; background: var(--light-card); border: 1px solid var(--light-line); border-radius: 16px; padding: 1.6rem; }
+  blockquote { margin: 0 0 1.4rem; font-size: 1rem; line-height: 1.55; }
+  figcaption { display: grid; gap: 0.1rem; font-size: 0.88rem; }
+  figcaption span { color: var(--light-faint); }
+</style>

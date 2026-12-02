@@ -1,0 +1,58 @@
+---
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+---
+<header class="masthead" id="masthead">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Logo House — início"><Logo /></a>
+    <nav class="topnav" aria-label="Principal">
+      {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a class="cta-link" href={site.cta.href}>{site.cta.label}</a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu móvel" hidden>
+    {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <a class="cta-link" href={site.cta.href}>{site.cta.label}</a>
+  </nav>
+</header>
+
+<script>
+  import { initHeader } from '../scripts/header';
+  initHeader();
+</script>
+
+<style>
+  .masthead {
+    position: sticky; top: 1rem; z-index: 20; margin: 1rem clamp(1rem, 3vw, 2rem); border-radius: 20px; color: var(--fg);
+    background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); transition: background 0.3s ease, color 0.25s ease;
+  }
+  .masthead.on-light { background: rgba(255, 255, 255, 0.62); color: #111; border-color: rgba(0, 0, 0, 0.1); --logo-cut: #fff; }
+  .masthead.on-light :global(.mark) { color: #111; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem clamp(1.25rem, 3vw, 2rem); }
+  .brand { text-decoration: none; display: inline-flex; }
+  .topnav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
+  .topnav a, .menu a { text-decoration: none; font-size: 0.85rem; padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color 0.25s ease; }
+  .topnav a:hover, .topnav a:focus-visible { border-color: var(--accent); }
+  .on-light .topnav a:hover { border-color: #111; }
+  a.cta-link { background: var(--accent); color: var(--accent-ink); padding: 0.5rem 0.9rem; font-weight: 600; border-radius: var(--radius); border-bottom: none !important; }
+  a.cta-link:hover { background: #fff; }
+  .on-light a.cta-link { background: #111; color: #fff; }
+  .burger { display: none; background: none; border: 0; color: inherit; width: 44px; height: 44px; cursor: pointer; position: relative; margin-right: -10px; }
+  .burger span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
+  .burger span:first-child { top: 17px; } .burger span:last-child { top: 25px; }
+  .burger[aria-expanded='true'] span:first-child { top: 21px; transform: rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { top: 21px; transform: rotate(-45deg); }
+  .menu { display: grid; gap: 0.25rem; padding: 0.5rem clamp(1.25rem, 3vw, 2rem) 1.25rem; border-top: 1px solid var(--glass-border); }
+  .menu[hidden] { display: none; }
+  .menu a { font-size: 1.25rem; padding: 0.7rem 0; border-bottom: 0; }
+  .menu a.cta-link { justify-self: start; font-size: 1rem; padding: 0.7rem 1.2rem; margin-top: 0.5rem; }
+  @media (max-width: 760px) {
+    .topnav { display: none; }
+    .burger { display: block; }
+  }
+  @media (min-width: 761px) { .menu { display: none !important; } }
+</style>

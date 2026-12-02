@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { faq } from '../data/faq';
+---
+<Base title="Orçamento" description="Solicite um orçamento de branding e identidade visual à Logo House." footerCta={false}>
+  <section class="orc" data-theme="dark">
+    <div class="container layout">
+      <div class="intro">
+        <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Orçamento</span></nav>
+        <h1 class="section-title reveal">Dê uma casa à sua marca.</h1>
+        <p class="section-lede reveal" style="--i:1">Conte um pouco sobre o seu negócio e o que você precisa. Analisamos o briefing e retornamos com uma proposta.</p>
+      </div>
+      <div class="formwrap reveal" style="--i:2"><QuoteForm /></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" data-theme="light" aria-labelledby="faq-title">
+    <div class="container grid">
+      <div>
+        <h2 id="faq-title" class="section-title">Perguntas frequentes</h2>
+        <p class="lede">Reunimos aqui as dúvidas mais comuns antes de começar um projeto.</p>
+      </div>
+      <div class="list">
+        {faq.map((f) => (
+          <details name="faq">
+            <summary>{f.q}<span class="pm" aria-hidden="true">+</span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .orc { padding-block: 2rem var(--section-y); }
+  .layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .crumb { font-size: 0.85rem; color: var(--fg-faint); margin-bottom: 1.5rem; }
+  .crumb a { color: var(--fg-soft); }
+  .section-lede { margin-top: 1.2rem; }
+  .formwrap { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.4rem); }
+  .faq { background: var(--light-bg); color: var(--light-fg); padding-block: var(--section-y); }
+  .grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .faq h2 { color: #111; }
+  .lede { color: var(--light-soft); margin-top: 1rem; max-width: 40ch; }
+  details { border-bottom: 1px solid var(--light-line); }
+  .list { border-top: 1px solid var(--light-line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 0.1rem; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  .pm { transition: transform 0.3s; color: var(--light-faint); font-size: 1.2rem; line-height: 1; }
+  details[open] .pm { transform: rotate(45deg); }
+  details p { color: var(--light-soft); padding: 0 0.2rem 1.4rem; max-width: 60ch; }
+  summary:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+</style>

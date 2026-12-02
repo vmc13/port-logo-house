@@ -1,0 +1,77 @@
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; font-family: var(--font); font-size: var(--fs-body); line-height: 1.6;
+  color: var(--fg); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+h1, h2, h3 { font-weight: 500; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; }
+img, video, svg { display: block; max-width: 100%; }
+section[id], [id].anchor { scroll-margin-top: var(--header-offset); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.on-light :focus-visible, [data-theme='light'] :focus-visible { outline-color: #111; }
+
+.container { max-width: var(--container); margin: 0 auto; padding-inline: var(--gutter); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; left: 1rem; top: -4rem; z-index: 200; background: var(--accent); color: var(--accent-ink);
+  padding: 0.6rem 1rem; border-radius: var(--radius); font-weight: 600; transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+.section-title { font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.02em; font-weight: 500; }
+.section-lede { color: var(--fg-soft); max-width: 52ch; font-size: var(--fs-body); }
+
+/* botões */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.4rem; text-decoration: none;
+  font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; border-radius: var(--radius);
+  cursor: pointer; transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary { background: #fff; color: #000; }
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px) rotate(-1deg); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn-accent:hover { background: #fff; transform: translateY(-2px) rotate(-1deg); }
+.btn-glass {
+  background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: var(--fg);
+  backdrop-filter: blur(32px) saturate(200%) brightness(1.15); -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(1.15);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px) rotate(-1deg); }
+.icon-arrow { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.56; }
+.icon-arrow path { vector-effect: non-scaling-stroke; }
+
+/* revelação em cascata (só quando há JS) */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); transition-delay: calc(var(--i, 0) * 120ms); }
+.js .reveal.in-view { opacity: 1; transform: none; }
+
+/* entrada do hero: espera a intro sair (html.intro-active pausa) */
+@keyframes heroIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-in { opacity: 0; animation: heroIn var(--t-hero) var(--ease) forwards; animation-delay: calc(0.05s + var(--i, 0) * 0.15s); }
+.intro-active .hero-in { animation-play-state: paused; }
+
+/* granulado: tile gerado uma vez em scripts/fx.ts */
+#grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: overlay; opacity: 0.5; background-size: 160px 160px; }
+
+/* rastro do cursor: forma de casa, elementos reutilizados */
+.dab {
+  position: fixed; top: 0; left: 0; width: 10px; height: 10px; background: var(--accent); pointer-events: none;
+  z-index: 9999; opacity: 0; transform: translate(-100px, -100px); will-change: transform, opacity;
+  clip-path: polygon(50% 0%, 100% 42%, 100% 100%, 0% 100%, 0% 42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-in { opacity: 1; animation: none; }
+  .dab { display: none; }
+}

@@ -1,0 +1,37 @@
+---
+// Faixa contínua reutilizável. O conteúdo vai no slot, um <li> por item.
+interface Props { label: string; speed?: number; speedMobile?: number; class?: string }
+const { label, speed = 40, speedMobile, class: cls = '' } = Astro.props;
+---
+<div class={`marquee ${cls}`} data-marquee data-speed={speed} data-speed-mobile={speedMobile ?? speed} role="group" aria-label={label}>
+  <div class="viewport">
+    <ul class="track"><slot /></ul>
+  </div>
+  <button class="pause" type="button" aria-pressed="false">Pausar</button>
+</div>
+<script>
+  import { initMarquees } from '../scripts/marquee';
+  initMarquees();
+</script>
+<style is:global>
+  .marquee { position: relative; }
+  .marquee .viewport {
+    overflow: hidden; width: 100%; cursor: grab; user-select: none; touch-action: pan-y;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .marquee .viewport.dragging { cursor: grabbing; }
+  .marquee .track { display: flex; align-items: flex-start; width: max-content; will-change: transform; }
+  .marquee .track > li { flex: none; margin-right: var(--marquee-gap, 2.5rem); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee .pause {
+    display: block; margin: 1rem auto 0; background: none; border: 1px solid currentColor; color: inherit; opacity: 0.6; border-radius: var(--radius);
+    font-size: 0.78rem; padding: 0.3rem 0.8rem; cursor: pointer;
+  }
+  .marquee .pause:hover { opacity: 1; }
+  /* movimento reduzido: apresentação estática, sem pausa nem arraste */
+  .marquee.is-static .viewport { mask-image: none; -webkit-mask-image: none; cursor: auto; touch-action: auto; }
+  .marquee.is-static .track { width: auto; flex-wrap: wrap; justify-content: center; gap: 1.2rem 0; }
+  .marquee.is-static .pause { display: none; }
+  @media (prefers-reduced-motion: reduce) { .marquee .track { animation: none !important; } }
+</style>

@@ -1,0 +1,52 @@
+---
+import { about, stats } from '../data/stats';
+import { site } from '../data/site';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+---
+<section class="about" id="sobre" data-theme="dark" aria-labelledby="about-title">
+  <div class="container grid">
+    <div class="content">
+      <h2 id="about-title" class="section-title reveal">{about.title}</h2>
+      <div class="lede">
+        {about.paragraphs.map((p, i) => <p class="reveal" style={`--i:${i + 1}`}>{p}</p>)}
+      </div>
+      {stats.length > 0 && (
+        <ul class="stats">
+          {stats.map((s, i) => (
+            <li class="stat reveal" style={`--i:${i + 4}`}>
+              <span class="num" aria-hidden="true" data-count={s.value} data-suffix={s.suffix ?? ''}>0{s.suffix ?? ''}</span>
+              <span class="sr-only">{s.value.toLocaleString('pt-BR')}{s.suffix ?? ''}</span>
+              <span class="label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div class="photo reveal" style="--i:2">
+      {site.aboutImage
+        ? <img src={site.aboutImage} alt="Equipe da Logo House" width="800" height="1000" loading="lazy" decoding="async" />
+        : <MediaPlaceholder label="Foto do estúdio / equipe" ratio="4 / 5" tone={-8} />}
+    </div>
+  </div>
+</section>
+<style>
+  .about { background: var(--bg); color: var(--fg); padding-block: var(--section-y); }
+  .grid { display: grid; grid-template-columns: 1.3fr 0.85fr; column-gap: 3rem; align-items: stretch; }
+  .content { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; }
+  .section-title { margin-bottom: 2rem; }
+  .lede { font-size: 1.15rem; line-height: 1.55; max-width: 60ch; margin-bottom: 2.4rem; }
+  .lede p + p { margin-top: 1rem; }
+  .photo { grid-column: 2; grid-row: 1; border-radius: var(--radius); overflow: hidden; background: var(--bg-card); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: var(--radius); overflow: hidden; margin-top: auto; }
+  .stat { background: var(--bg-card); padding: 1.8rem 1.5rem; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+  .stat:nth-child(2) { background: #111110; }
+  .num { font-weight: 600; font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .label { font-size: 0.9rem; color: var(--fg-soft); margin-top: 1rem; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .photo { grid-column: 1; grid-row: 1; margin-bottom: 2rem; }
+    .content { grid-column: 1; grid-row: 2; }
+  }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } .stat { min-height: 130px; } }
+</style>

@@ -1,0 +1,46 @@
+/* Tokens centralizados: cor, tipografia, espaçamento e movimento. */
+:root {
+  /* cor — identidade Logo House: preto profundo + amarelo da casa */
+  --bg: #0a0a09;
+  --bg-card: #1b1b19;
+  --fg: #ffffff;
+  --fg-soft: #c9c8c0;
+  --fg-faint: #9a9990;
+  --accent: #ffd400;
+  --accent-deep: #e6bf00;
+  --accent-ink: #111110;
+  --line: #34342f;
+  --light-bg: #ffffff;
+  --light-fg: #151513;
+  --light-soft: #5c5c58;
+  --light-faint: #6e6e69; /* 5.0:1 sobre branco */
+  --light-line: #e4e4e0;
+  --light-card: #f9f9f7;
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  /* tipografia */
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: clamp(2.2rem, 5.2vw, 4.2rem);
+  --fs-h2: clamp(2.07rem, 1.2rem + 3.4vw, 3.44rem);
+  --fs-lede: clamp(1.05rem, 1.6vw, 1.25rem);
+  --fs-body: 1.02rem;
+  --fs-small: 0.88rem;
+
+  /* espaçamento / layout */
+  --container: 1560px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(3rem, 7vw, 5rem);
+  --radius: 8px;
+  --radius-lg: 24px;
+  --header-offset: 6rem;
+
+  /* movimento */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-trail: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --t-reveal: 1s;
+  --t-hero: 1.1s;
+  --t-intro-exit: 1.1s;
+  --intro-hold: 3400; /* ms — espelhado em scripts/intro.ts */
+}

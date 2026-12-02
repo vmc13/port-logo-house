@@ -1,0 +1,18 @@
+---
+// Placeholder neutro e identificável: reserva o espaço/proporção da mídia final.
+interface Props { label?: string; ratio?: string; tone?: number }
+const { label = 'Mídia pendente', ratio, tone = 0 } = Astro.props;
+---
+<div class="ph" role="img" aria-label={`Espaço reservado: ${label}`} data-placeholder style={`${ratio ? `aspect-ratio:${ratio};` : ''}--tone:${tone}deg`}>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3 3 14.2V29h26V14.2L16 3Z" /></svg>
+  <span>{label}</span>
+</div>
+<style>
+  .ph {
+    position: relative; width: 100%; height: 100%; min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 0.7rem;
+    background: radial-gradient(120% 90% at 20% 0%, hsl(calc(46deg + var(--tone) / 6) 32% 22%) 0%, #1b1b19 55%, #0d0d0c 100%);
+    color: var(--fg-faint); font-size: 0.8rem; letter-spacing: 0.04em; text-align: center; overflow: hidden;
+  }
+  svg { width: 34px; height: 34px; fill: var(--accent); opacity: 0.85; }
+  span { padding-inline: 1rem; }
+</style>

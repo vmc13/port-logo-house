@@ -1,0 +1,52 @@
+---
+import { site } from '../data/site';
+---
+<section class="hero" id="topo" data-theme="dark">
+  <div class="bg" aria-hidden="true">
+    {site.heroImage
+      ? <img src={site.heroImage} alt="" width="1920" height="1080" fetchpriority="high" />
+      : (
+        // Textura provisória derivada da marca: volumes em forma de casa. Substituída por site.heroImage.
+        <svg class="shapes" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMax slice" focusable="false">
+          <defs>
+            <linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+            <linearGradient id="hy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd400" stop-opacity=".22" /><stop offset="1" stop-color="#ffd400" stop-opacity="0" /></linearGradient>
+          </defs>
+          <path d="M640 80 960 330V700H320V330Z" fill="url(#hf)" />
+          <path d="M640 80 960 330H320Z" fill="url(#hy)" />
+          <path d="M640 80 960 330V700H320V330Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5" />
+          <path d="M190 330 400 500V700H-20V500Z" fill="url(#hf)" />
+          <path d="M190 330 400 500V700H-20V500Z" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5" />
+        </svg>
+      )}
+  </div>
+  <div class="container inner">
+    <h1 class="hero-in" style="--i:0">Estúdio de branding que cria marcas autênticas.</h1>
+    <p class="lede hero-in" style="--i:1">Identidade visual estratégica para a sua empresa: do conceito ao manual de marca, com intenção em cada detalhe.</p>
+    <div class="hero-in" style="--i:2">
+      <a class="btn btn-glass" href={site.cta.href}>
+        <svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg>
+        Solicitar orçamento
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .hero {
+    position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(100svh, 56rem);
+    margin-top: -5.9rem; /* o cabeçalho sticky ocupa 5.9rem no fluxo; o fundo do hero passa por baixo dele */
+    padding-top: calc(clamp(7.5rem, 16.3vw, 10.9rem) + 5.9rem); padding-bottom: calc(clamp(8.4rem, 17.7vw, 12rem) + 40px);
+  }
+  .bg { position: absolute; inset: 0; z-index: -1; background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 45%, #0a0a09 100%),
+      radial-gradient(60% 55% at 78% 62%, rgba(255, 212, 0, 0.16), transparent 70%),
+      radial-gradient(50% 60% at 12% 80%, rgba(255, 212, 0, 0.07), transparent 70%),
+      #0a0a09; }
+  .shapes { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; opacity: 0.55; }
+  .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  @media (min-width: 641px) { .inner { transform: translateY(10px); } }
+  h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.01em; max-width: 15.5em; }
+  .lede { font-size: var(--fs-lede); margin-block: 1.6rem 2.2rem; max-width: 38em; color: #f1f0ea; text-wrap: balance; }
+  @media (max-width: 400px) { .inner { padding-inline: 0.6rem; } }
+</style>

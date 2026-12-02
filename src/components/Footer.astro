@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="footer" data-theme="dark">
+  <div class="container">
+    {cta && (
+      <div class="cta">
+        <h2 class="section-title reveal">Pronto para dar uma casa à sua marca?</h2>
+        <p class="section-lede reveal" style="--i:1">O primeiro passo é entendermos o seu negócio. Conte o que você precisa e retornamos com uma proposta.</p>
+        <a class="btn btn-accent reveal" style="--i:2" href={site.cta.href}>
+          Solicitar orçamento
+          <svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg>
+        </a>
+      </div>
+    )}
+    <div class="bottom">
+      <a href="/" aria-label="Logo House — início"><Logo size={26} /></a>
+      <nav aria-label="Rodapé">
+        {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/cases/">Todos os cases</a>
+        <a href={site.cta.href}>Orçamento</a>
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (abre em nova aba)</span></a>
+        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      </nav>
+      <small>© {year} {site.name}. Todos os direitos reservados.</small>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--bg); color: var(--fg); padding-block: var(--section-y) 2rem; border-top: 1px solid var(--line); }
+  .cta { display: grid; justify-items: start; gap: 1.2rem; padding-bottom: clamp(3rem, 8vw, 6rem); }
+  .cta .section-title { max-width: 14em; }
+  .bottom { display: grid; gap: 1.6rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; }
+  nav a { text-decoration: none; font-size: 0.95rem; color: var(--fg-soft); border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  nav a:hover, nav a:focus-visible { color: #fff; border-color: var(--accent); }
+  small { color: var(--fg-faint); font-size: 0.8rem; }
+</style>

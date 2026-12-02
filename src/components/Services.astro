@@ -1,0 +1,88 @@
+---
+import { services } from '../data/services';
+import { site } from '../data/site';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+---
+<section class="services" id="solucoes" data-theme="dark" aria-labelledby="sol-title">
+  <div class="container">
+    <h2 id="sol-title" class="section-title reveal">Soluções</h2>
+    <p class="section-lede reveal" style="--i:1">Um hub completo para que a sua marca ocupe o seu espaço no mercado.</p>
+    <div class="card reveal" style="--i:2" data-accordion>
+      <div class="left">
+        <ul class="list">
+          {services.map((s, i) => (
+            <li class="item" data-index={i}>
+              <h3>
+                <button class="toggle" type="button" id={`svc-btn-${s.id}`} aria-expanded="false" aria-controls={`svc-panel-${s.id}`}>
+                  <span class="title">{s.title}</span><span class="icon" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="panel-wrap">
+                <div class="panel" id={`svc-panel-${s.id}`} role="region" aria-labelledby={`svc-btn-${s.id}`} aria-hidden="true" inert>
+                  <p>{s.text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="right" data-media>
+        <div class="layer default is-on" data-layer="default">
+          <MediaPlaceholder label="Vídeo padrão das soluções" />
+          <video class="vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-default-video>
+            <source src="/assets/video/solucoes-loop.mp4" type="video/mp4" />
+          </video>
+        </div>
+        {services.map((s, i) => (
+          <div class="layer" data-layer={i}>
+            {s.media?.type === 'image' && <img src={s.media.src} alt={s.media.alt ?? s.title} width="900" height="1100" loading="lazy" decoding="async" />}
+            {s.media?.type === 'video' && <video class="vid shown" muted loop playsinline preload="none" poster={s.media.poster} data-svc-video><source src={s.media.src} /></video>}
+            {!s.media && <MediaPlaceholder label={`Mídia — ${s.title}`} tone={i * 22} />}
+          </div>
+        ))}
+        <a class="cta" href={site.cta.href}>Solicitar orçamento <span class="cta-i" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initAccordion } from '../scripts/accordion';
+  initAccordion();
+</script>
+<style>
+  .services { background: var(--bg); padding-block: var(--section-y); }
+  .section-lede { margin-bottom: 2.4rem; font-size: 1.15rem; max-width: none; margin-top: 1rem; }
+  .card {
+    background: #fff; color: var(--light-fg); border-radius: var(--radius-lg); padding: clamp(1.6rem, 3.4vw, 2.8rem);
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.6rem, 3vw, 2.6rem); box-shadow: 0 30px 60px -34px rgba(20, 20, 15, 0.35);
+  }
+  @media (max-width: 860px) { .card { grid-template-columns: 1fr; gap: 1.6rem; } }
+  .list { border-top: 1px solid var(--light-line); }
+  .item { border-bottom: 1px solid var(--light-line); }
+  .toggle { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 1rem; padding: 1.85rem 0.1rem; transition: opacity 0.15s; }
+  .toggle:hover { opacity: 0.7; }
+  .toggle:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
+  .title { flex: 1; font-weight: 500; font-size: 1.05rem; color: var(--light-soft); transition: color 0.2s; }
+  .open .title { color: var(--light-fg); font-weight: 600; }
+  .icon { font-size: 1.2rem; line-height: 1; color: var(--light-faint); transition: transform 0.3s, color 0.3s; }
+  .open .icon { transform: rotate(45deg); color: var(--light-fg); }
+  .panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+  .open .panel-wrap { grid-template-rows: 1fr; }
+  .panel { overflow: hidden; }
+  .panel p { color: var(--light-soft); font-size: 0.92rem; max-width: 60ch; padding: 0 0.2rem 1.15rem 0; }
+  .right { position: relative; border-radius: 16px; overflow: hidden; min-height: 320px; background: #e4e4e0; isolation: isolate; }
+  @media (max-width: 860px) { .right { min-height: auto; aspect-ratio: 4 / 5; } }
+  .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; }
+  .layer.is-on { opacity: 1; z-index: 1; }
+  .layer :global(img), .vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vid { opacity: 0; transition: opacity 0.4s; }
+  .vid.shown { opacity: 1; }
+  .cta {
+    position: absolute; left: 1.1rem; bottom: 1.1rem; z-index: 3; display: inline-flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none;
+    font-weight: 500; font-size: 0.88rem; padding: 0.6rem 0.9rem 0.6rem 1.1rem; border-radius: var(--radius); background: rgba(20, 20, 18, 0.5);
+    backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.28); transition: transform 0.2s, background 0.2s;
+  }
+  .cta:hover { transform: translateY(-2px); background: rgba(20, 20, 18, 0.7); }
+  .cta-i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); display: grid; place-items: center; }
+  @media (prefers-reduced-motion: reduce) { .layer, .panel-wrap, .vid { transition: none; } }
+</style>

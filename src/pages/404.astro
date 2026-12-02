@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página não encontrada" footerCta={false}>
+  <section class="nf container">
+    <h1 class="section-title">Esta página não existe.</h1>
+    <p class="section-lede">O endereço pode ter mudado. Volte ao início ou veja os cases.</p>
+    <p class="row"><a class="btn btn-accent" href="/">Ir para o início</a> <a class="btn btn-glass" href="/cases/">Ver cases</a></p>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: 8rem 6rem; display: grid; gap: 1.2rem; justify-items: start; min-height: 70vh; align-content: center; }
+  .row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+</style>

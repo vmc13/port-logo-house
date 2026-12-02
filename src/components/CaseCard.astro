@@ -1,0 +1,34 @@
+---
+import type { CaseStudy } from '../data/cases';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+interface Props { item: CaseStudy; index?: number }
+const { item } = Astro.props;
+---
+<a class="card" href={`/cases/${item.slug}/`} draggable="false">
+  <div class="frame">
+    <div class="screen">
+      {item.cover
+        ? <img src={item.cover} alt={`Capa do case ${item.title}`} width="870" height="696" loading="lazy" decoding="async" draggable="false" />
+        : <MediaPlaceholder label={`Capa — ${item.title}`} tone={item.slug.length * 9} />}
+    </div>
+  </div>
+  <div class="meta">
+    <div><h3>{item.title}</h3><span class="cat">{item.category}</span></div>
+    <span class="arrow" aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" /></svg></span>
+  </div>
+</a>
+<style>
+  .card { display: block; text-decoration: none; color: inherit; flex: 0 0 clamp(315px, 37vw, 435px); scroll-snap-align: start; }
+  .frame { padding-top: 2%; }
+  .screen {
+    aspect-ratio: 5 / 4; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--light-line);
+    box-shadow: 0 24px 44px -24px rgba(20, 20, 15, 0.28); transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .screen img { width: 100%; height: 100%; object-fit: cover; }
+  .card:hover .screen, .card:focus-visible .screen { transform: translateY(-4px); box-shadow: 0 30px 50px -22px rgba(20, 20, 15, 0.32); }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 1.1rem; gap: 1rem; }
+  h3 { font-weight: 500; font-size: 1.05rem; color: #111; }
+  .cat { display: block; font-size: 0.85rem; color: var(--light-faint); margin-top: 0.15rem; }
+  .arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #d8d8d5; background: var(--light-card); display: grid; place-items: center; color: #111; flex: none; transition: background 0.25s, color 0.25s, transform 0.25s; }
+  .card:hover .arrow, .card:focus-visible .arrow { background: #111; color: #fff; transform: rotate(-45deg); }
+</style>

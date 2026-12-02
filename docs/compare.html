@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Comparação — referência × Logo House</title>
+<style>
+  body{font:14px system-ui;margin:0;padding:24px;background:#eee;color:#111}
+  h2{margin:32px 0 8px} .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  figure{margin:0;background:#fff;padding:8px} img{width:100%;display:block} figcaption{font-size:12px;color:#555;margin-bottom:4px}
+  .m{grid-template-columns:repeat(2,minmax(0,360px))}
+</style>
+<h1>Referência (esq.) × implementação Logo House (dir.)</h1>
+<p>Gerado por <code>npm run ref:capture</code> e <code>npm run site:capture</code>. A referência não é publicada; é só para conferência local.</p>
+<script>
+  const states=[['1-hero','Hero após a intro'],['2-cases','Cases'],['2-servicos|2-solucoes','Soluções'],['2-sobre','Sobre'],['2-depoimento|2-depoimentos','Depoimentos'],['0-intro-600ms','Intro (600 ms)']];
+  for (const w of [1440,1100,768,390]) {
+    document.body.insertAdjacentHTML('beforeend',`<h2>${w}px</h2>`);
+    for (const [k,t] of states) {
+      const [a,b]=k.split('|'); const ref=a, imp=b||a;
+      document.body.insertAdjacentHTML('beforeend',`<div class="row ${w<500?'m':''}"><figure><figcaption>Referência — ${t}</figcaption><img loading="lazy" src="reference/${w}-${ref}.png"></figure><figure><figcaption>Logo House — ${t}</figcaption><img loading="lazy" src="implementation/${w}-${imp}.png"></figure></div>`);
+    }
+  }
+</script>
+</html>

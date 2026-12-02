@@ -1,0 +1,20 @@
+---
+// Marca provisória (casa + wordmark). Substitua por /public/assets/img/logo.svg quando o arquivo final existir.
+interface Props { mark?: boolean; word?: boolean; size?: number }
+const { mark = true, word = true, size = 22 } = Astro.props;
+---
+<span class="logo" style={`--s:${size}px`}>
+  {mark && (
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 3 3 14.2V29h26V14.2L16 3Z" fill="currentColor" />
+      <path d="M12 29v-9.5a4 4 0 0 1 8 0V29" fill="none" stroke="var(--logo-cut, #0a0a09)" stroke-width="2.6" stroke-linecap="round" />
+    </svg>
+  )}
+  {word && <span class="word">logo<b>house</b></span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--s); line-height: 1; color: currentColor; }
+  .mark { width: 1.15em; height: 1.15em; color: var(--accent); flex: none; }
+  .word { font-weight: 400; letter-spacing: -0.04em; font-size: 1.05em; }
+  .word b { font-weight: 700; }
+</style>

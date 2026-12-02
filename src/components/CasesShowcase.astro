@@ -1,0 +1,53 @@
+---
+import { cases } from '../data/cases';
+import CaseCard from './CaseCard.astro';
+---
+<section class="cases" id="cases" data-theme="light" aria-labelledby="cases-title">
+  <div class="container">
+    <h2 id="cases-title" class="section-title reveal">Cases</h2>
+    <div class="controls reveal" style="--i:1">
+      <p class="lede">Confira os nossos últimos cases lançados.</p>
+      <div class="right">
+        <a class="all" href="/cases/">Ver todos os projetos</a>
+        <div class="arrows">
+          <button class="prev" type="button" aria-label="Cases anteriores"><svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4 3 9l5 5" /></svg></button>
+          <button class="next" type="button" aria-label="Próximos cases"><svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap reveal" style="--i:2">
+    <div class="grid" data-carousel role="group" aria-label="Carrossel de cases" aria-roledescription="carrossel">
+      {cases.map((c, i) => <CaseCard item={c} index={i} />)}
+    </div>
+  </div>
+</section>
+<script>
+  import { initCarousel } from '../scripts/carousel';
+  initCarousel();
+</script>
+<style>
+  .cases { background: var(--light-bg); color: var(--light-fg); padding-block: var(--section-y); }
+  h2 { color: #111; }
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin: 0.4rem 0 2.3rem; }
+  .lede { color: var(--light-soft); max-width: 44ch; }
+  .right { display: flex; align-items: center; gap: 1.1rem; }
+  .all { display: inline-flex; text-decoration: none; background: var(--light-card); font-weight: 600; font-size: 0.88rem; color: #111; border: 1px solid #d8d8d5; border-radius: var(--radius); padding: 0.75rem 1.2rem; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .all:hover { background: #111; color: #fff; border-color: #111; }
+  .arrows { display: flex; gap: 0.7rem; }
+  .arrows button { all: unset; box-sizing: border-box; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #d8d8d5; background: var(--light-card); display: grid; place-items: center; color: #111; transition: background 0.2s, color 0.2s, transform 0.2s, opacity 0.25s, width 0.25s, margin 0.25s; }
+  .arrows button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+  .arrows button:hover { background: #111; color: #fff; }
+  .arrows .prev:hover { transform: translateX(-3px); } .arrows .next:hover { transform: translateX(3px); }
+  .arrows .prev { opacity: 0; pointer-events: none; width: 0; border-width: 0; margin-right: -0.7rem; overflow: hidden; }
+  .arrows .prev.visible { opacity: 1; pointer-events: auto; width: 46px; border-width: 1px; margin-right: 0; }
+  .arrows .next[aria-disabled='true'] { opacity: 0.35; pointer-events: none; }
+  .wrap { padding-left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
+  .grid {
+    display: flex; gap: 2.2rem; overflow-x: auto; scroll-snap-type: x proximity; padding-right: var(--gutter); padding-bottom: 0.5rem;
+    margin-bottom: -0.5rem; cursor: grab; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .grid::-webkit-scrollbar { display: none; }
+  .grid.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+  .grid.dragging :global(a) { pointer-events: none; }
+</style>

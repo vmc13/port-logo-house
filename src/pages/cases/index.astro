@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { cases } from '../../data/cases';
+---
+<Base title="Cases" description="Projetos de branding e identidade visual da Logo House.">
+  <section class="page" data-theme="light">
+    <div class="container">
+      <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Cases</span></nav>
+      <h1 class="section-title reveal">Cases</h1>
+      <p class="lede reveal" style="--i:1">Confira os nossos projetos de branding e identidade visual.</p>
+      <ul class="grid">
+        {cases.map((c, i) => <li class="reveal" style={`--i:${i % 3}`}><CaseCard item={c} /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .page { background: var(--light-bg); color: var(--light-fg); padding: 7rem 0 var(--section-y); min-height: 80vh; margin-top: -5.9rem; padding-top: 9rem; }
+  .crumb { font-size: 0.85rem; color: var(--light-faint); margin-bottom: 1.5rem; }
+  .crumb a { color: var(--light-soft); }
+  h1 { color: #111; }
+  .lede { color: var(--light-soft); margin: 0.9rem 0 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 2.6rem 2.2rem; }
+</style>
