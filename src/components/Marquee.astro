@@ -25,7 +25,7 @@ const { label, speed = 40, speedMobile, class: cls = '' } = Astro.props;
   .marquee .track > li { flex: none; margin-right: var(--marquee-gap, 2.5rem); }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .marquee .pause {
-    display: block; margin: 1.2rem auto 0; background: none; border: 0; color: inherit; opacity: 0.35; text-transform: uppercase;
+    display: block; margin: clamp(1.75rem, 3vw, 2.5rem) auto 0; background: none; border: 0; color: inherit; opacity: 0.35; text-transform: uppercase;
     font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; padding: 0.4rem 0.6rem; cursor: pointer; transition: opacity 0.2s;
   }
   .marquee .pause:hover { opacity: 1; }

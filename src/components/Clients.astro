@@ -16,10 +16,10 @@ import Marquee from './Marquee.astro';
 )}
 <style>
   /* faixa escura, no mesmo tom do resto da página */
-  .clients { background: #0f0f0f; color: var(--fg); padding-block: clamp(2.5rem, 5vw, 3.5rem); border-block: 1px solid var(--line); --marquee-gap: clamp(2.5rem, 4.5vw, 4rem); }
-  .label { text-align: center; font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-faint); margin-bottom: 1.6rem; padding-inline: var(--gutter); }
-  .logo { height: clamp(18px, 2.3vw, 26px); display: flex; align-items: center; }
-  .logo img { height: 100%; width: auto; filter: grayscale(1) brightness(2); opacity: 0.55; transition: opacity 0.3s; }
+  .clients { background: #0f0f0f; color: var(--fg); padding-block: clamp(3rem, 6vw, 4.5rem); border-block: 1px solid var(--line); --marquee-gap: clamp(2.5rem, 4.5vw, 4rem); }
+  .label { text-align: center; font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-faint); margin-bottom: clamp(2rem, 3.5vw, 2.75rem); padding-inline: var(--gutter); }
+  .logo { height: clamp(22px, 2.4vw, 30px); display: flex; align-items: center; }
+  .logo img { height: 100%; width: auto; opacity: 0.5; transition: opacity 0.3s; }
   .logo:hover img { opacity: 1; }
   .word { font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.3rem); letter-spacing: -0.02em; color: #6f6e68; white-space: nowrap; transition: color 0.3s; }
   .logo:hover .word { color: #fff; }
