@@ -3,7 +3,7 @@ import { clients, clientsLabel } from '../data/clients';
 import Marquee from './Marquee.astro';
 ---
 {clients.length > 0 && (
-  <section class="clients" data-theme="light" aria-labelledby="clients-label">
+  <section class="clients" data-theme="dark" aria-labelledby="clients-label">
     <p class="label" id="clients-label">{clientsLabel}</p>
     <Marquee label="Clientes" speed={45} class="clients-marquee">
       {clients.map((c) => (
@@ -15,9 +15,12 @@ import Marquee from './Marquee.astro';
   </section>
 )}
 <style>
-  .clients { background: var(--light-bg); color: var(--light-fg); padding-block: clamp(2.8rem, 5.5vw, 4rem); border-block: 1px solid var(--light-line); --marquee-gap: clamp(2rem, 3.6vw, 3.2rem); }
-  .label { text-align: center; font-weight: 500; font-size: 0.95rem; color: var(--light-faint); margin-bottom: 1.8rem; padding-inline: var(--gutter); }
+  /* faixa escura, no mesmo tom do resto da página */
+  .clients { background: #0f0f0f; color: var(--fg); padding-block: clamp(2.5rem, 5vw, 3.5rem); border-block: 1px solid var(--line); --marquee-gap: clamp(2.5rem, 4.5vw, 4rem); }
+  .label { text-align: center; font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-faint); margin-bottom: 1.6rem; padding-inline: var(--gutter); }
   .logo { height: clamp(18px, 2.3vw, 26px); display: flex; align-items: center; }
-  .logo img { height: 100%; width: auto; filter: grayscale(1); opacity: 0.7; }
-  .word { font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.3rem); letter-spacing: -0.02em; color: var(--light-faint); white-space: nowrap; }
+  .logo img { height: 100%; width: auto; filter: grayscale(1) brightness(2); opacity: 0.55; transition: opacity 0.3s; }
+  .logo:hover img { opacity: 1; }
+  .word { font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.3rem); letter-spacing: -0.02em; color: #6f6e68; white-space: nowrap; transition: color 0.3s; }
+  .logo:hover .word { color: #fff; }
 </style>

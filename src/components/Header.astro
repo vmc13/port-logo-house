@@ -28,7 +28,7 @@ import Logo from './Logo.astro';
   /* Barra transparente como na referência: marca à esquerda, links centralizados, orçamento à direita. */
   .masthead { position: sticky; top: 0; z-index: 20; color: var(--fg); transition: color 0.25s ease, background 0.35s ease, border-color 0.35s ease; border-bottom: 1px solid transparent; }
   /* ao rolar: fundo escuro translúcido com desfoque, para não misturar com o conteúdo */
-  .masthead.scrolled { background: rgba(15, 15, 15, 0.82); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-color: rgba(255, 255, 255, 0.08); }
+  .masthead.scrolled { background: rgba(15, 15, 15, 0.92); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-color: rgba(255, 255, 255, 0.08); }
   .masthead.scrolled.on-light { background: rgba(255, 255, 255, 0.85); border-color: rgba(0, 0, 0, 0.08); }
   .masthead.on-light { color: #111; --logo-cut: #fff; }
   .masthead.on-light :global(.mark) { color: #111; }
