@@ -6,7 +6,7 @@
   --fg: #ffffff;
   --fg-soft: #c9c8c0;
   --fg-faint: #9a9990;
-  --accent: #ffd400;
+  --accent: #fdde00; /* amarelo oficial da logo */
   --accent-deep: #e6bf00;
   --accent-ink: #111110;
   --line: #34342f;
@@ -35,7 +35,7 @@
   --radius: 8px;
   --radius-lg: 24px;
   --header-offset: 5rem;
-  --header-h: 4rem;
+  --header-h: 5.6rem; /* barra 3.6rem + margens de 1rem */
 
   /* movimento */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);

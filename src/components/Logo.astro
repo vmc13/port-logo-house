@@ -1,23 +1,29 @@
 ---
-// Marca oficial: símbolo (casa em balão) + tipografia "logohouse". Paths em ./brand.ts.
-import { MARK, WORD } from './brand';
+// Marca oficial. Completa = Logotipo.svg (espaçamento do designer); só símbolo ou só tipografia = brand.ts.
+import { MARK, WORD, LOGO } from './brand';
 interface Props { mark?: boolean; word?: boolean; size?: number }
 const { mark = true, word = true, size = 22 } = Astro.props;
 ---
 <span class="logo" style={`--s:${size}px`}>
-  {mark && (
-    <svg class="mark" viewBox={MARK.viewBox} aria-hidden="true" focusable="false">
+  {mark && word ? (
+    <svg class="full" viewBox={LOGO.viewBox} aria-hidden="true" focusable="false">
+      <path class="mark" fill="currentColor" fill-rule="evenodd" d={LOGO.mark} />
+      <path fill="currentColor" d={LOGO.word} />
+    </svg>
+  ) : mark ? (
+    <svg class="mark solo" viewBox={MARK.viewBox} aria-hidden="true" focusable="false">
       <path fill="currentColor" fill-rule="evenodd" d={MARK.d} />
     </svg>
-  )}
-  {word && (
+  ) : (
     <svg class="word" viewBox={WORD.viewBox} aria-hidden="true" focusable="false">
       <path fill="currentColor" d={WORD.d} />
     </svg>
   )}
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.45em; font-size: var(--s); line-height: 1; color: currentColor; }
-  .mark { height: 1.25em; width: auto; color: var(--accent); flex: none; }
-  .word { height: 1.05em; width: auto; flex: none; }
+  .logo { display: inline-flex; align-items: center; font-size: var(--s); line-height: 1; color: currentColor; }
+  .full { height: 1.5em; width: auto; }
+  .mark { color: var(--accent); }
+  .solo { height: 1.25em; width: auto; }
+  .word { height: 1.05em; width: auto; }
 </style>

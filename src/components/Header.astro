@@ -6,11 +6,11 @@ import Logo from './Logo.astro';
   <div class="bar">
     <a class="brand" href={import.meta.env.BASE_URL} aria-label="Logo House — início"><Logo /></a>
     <nav class="topnav" aria-label="Principal">
-      <span class="links">{site.nav.map((n) => <a href={n.href}>{n.label}</a>)}</span>
+      {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <a class="cta-link" href={site.cta.href} target="_blank" rel="noopener noreferrer">{site.cta.label}</a>
     </nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-      <span class="open">Menu</span><span class="close">Fechar</span>
+      <span></span><span></span>
     </button>
   </div>
   <nav class="menu" id="menu" aria-label="Menu móvel" hidden>
@@ -25,47 +25,35 @@ import Logo from './Logo.astro';
 </script>
 
 <style>
-  /* Barra transparente como na referência: marca à esquerda, links centralizados, orçamento à direita. */
-  .masthead { position: sticky; top: 0; z-index: 20; color: var(--fg); transition: color 0.25s ease, background 0.35s ease, border-color 0.35s ease; border-bottom: 1px solid transparent; }
-  /* ao rolar: fundo escuro translúcido com desfoque, para não misturar com o conteúdo */
-  .masthead.scrolled { background: rgba(15, 15, 15, 0.92); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-color: rgba(255, 255, 255, 0.08); }
-  .masthead.scrolled.on-light { background: rgba(255, 255, 255, 0.85); border-color: rgba(0, 0, 0, 0.08); }
-  .masthead.on-light { color: #111; --logo-cut: #fff; }
-  .masthead.on-light :global(.mark) { color: #111; }
-  .bar { position: relative; z-index: 2; height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--gutter); }
-  .brand { text-decoration: none; display: inline-flex; }
-  .topnav { display: contents; }
-  .topnav a, .burger { text-decoration: none; text-transform: uppercase; font-size: 0.8rem; font-weight: 500; letter-spacing: -0.01em; }
-  .topnav a:not(.cta-link) { position: relative; }
-  .topnav a:not(.cta-link) + a:not(.cta-link) { margin-left: 1.6rem; }
-  .topnav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease); }
-  .topnav a:hover::after, .topnav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-  .links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; }
-  a.cta-link { color: var(--accent); position: relative; }
-  .on-light a.cta-link { color: #111; }
-
-  .burger { display: none; background: none; border: 0; color: inherit; cursor: pointer; padding: 0.6rem 0; }
-  .burger .close, .burger[aria-expanded='true'] .open { display: none; }
-  .burger[aria-expanded='true'] .close { display: inline; }
-
-  /* menu móvel: tela cheia, desce de cima, links grandes em caixa alta */
-  .menu {
-    position: fixed; inset: 0; z-index: 1; background: #0f0f0f; color: var(--fg);
-    display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; padding: var(--header-h) var(--gutter) 3rem;
-    animation: menuIn 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+  .masthead {
+    position: sticky; top: 1rem; z-index: 20; margin: 1rem clamp(1rem, 3vw, 2rem); border-radius: 20px; color: var(--fg);
+    background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); transition: background 0.3s ease, color 0.25s ease;
   }
+  .masthead.on-light { background: rgba(255, 255, 255, 0.62); color: #111; border-color: rgba(0, 0, 0, 0.1); --logo-cut: #fff; }
+  .masthead.on-light :global(.mark) { color: #111; }
+  .bar { height: 3.6rem; display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(1.25rem, 3vw, 2rem); }
+  .brand { text-decoration: none; display: inline-flex; }
+  .topnav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
+  .topnav a, .menu a { text-decoration: none; font-size: 0.85rem; padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color 0.25s ease; }
+  .topnav a:hover, .topnav a:focus-visible { border-color: var(--accent); }
+  .on-light .topnav a:hover { border-color: #111; }
+  .topnav a:not(.cta-link) { padding-top: 3px; } /* compensa a borda de baixo dos links: centraliza com o botão */
+  .topnav a.cta-link, a.cta-link { display: inline-flex; align-items: center; line-height: 1; background: var(--accent); color: var(--accent-ink); padding: 0.55rem 0.9rem; font-weight: 600; border-radius: var(--radius); border-bottom: none !important; }
+  a.cta-link:hover { background: #fff; }
+  .on-light a.cta-link { background: #111; color: #fff; }
+  .burger { display: none; background: none; border: 0; color: inherit; width: 44px; height: 44px; cursor: pointer; position: relative; margin-right: -10px; }
+  .burger span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
+  .burger span:first-child { top: 17px; } .burger span:last-child { top: 25px; }
+  .burger[aria-expanded='true'] span:first-child { top: 21px; transform: rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { top: 21px; transform: rotate(-45deg); }
+  .menu { display: grid; gap: 0.25rem; padding: 0.5rem clamp(1.25rem, 3vw, 2rem) 1.25rem; border-top: 1px solid var(--glass-border); }
   .menu[hidden] { display: none; }
-  .menu a { text-decoration: none; text-transform: uppercase; font-size: clamp(2.6rem, 13vw, 3.4rem); line-height: 1.15; letter-spacing: -0.06em; font-weight: 500; animation: linkIn 0.7s var(--ease) both; animation-delay: calc(0.2s + var(--n) * 0.06s); }
-  .menu a:nth-child(1) { --n: 0; } .menu a:nth-child(2) { --n: 1; } .menu a:nth-child(3) { --n: 2; }
-  .menu a.cta-link { color: var(--accent); }
-  /* backdrop-filter prenderia o menu fixo dentro da barra */
-  .masthead:has(.burger[aria-expanded='true']) { color: var(--fg); backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; border-color: transparent; }
-  @keyframes menuIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-  @keyframes linkIn { from { opacity: 0; transform: translateY(0.5em); } }
+  .menu a { font-size: 1.25rem; padding: 0.7rem 0; border-bottom: 0; }
+  .menu a.cta-link { justify-self: start; font-size: 1rem; padding: 0.7rem 1.2rem; margin-top: 0.5rem; }
   @media (max-width: 760px) {
     .topnav { display: none; }
     .burger { display: block; }
   }
   @media (min-width: 761px) { .menu { display: none !important; } }
-  @media (prefers-reduced-motion: reduce) { .menu, .menu a { animation: none; } }
 </style>

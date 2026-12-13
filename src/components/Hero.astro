@@ -6,8 +6,7 @@ const external = site.cta.href.startsWith('http');
 <section class="hero" id="topo" data-theme="dark">
   <div class="bg" aria-hidden="true" style={`--bg:${bg}`}></div>
   <div class="container inner">
-    <span class="eyebrow hero-in" style="--i:0">Estúdio de branding e rebranding</span>
-    <h1 class="hero-in" style="--i:1">Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
+    <h1 class="hero-in" style="--i:0">Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
     <p class="lede hero-in" style="--i:2">Desenvolvemos marcas únicas através do design. Da essência ao posicionamento visual, cada detalhe é pensado para conectar marcas às pessoas.</p>
     <div class="hero-in" style="--i:3">
       <a class="btn btn-glass" href={site.cta.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
@@ -29,9 +28,10 @@ const external = site.cta.href.startsWith('http');
       var(--bg) center / cover no-repeat,
       #0a0a09; }
   .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .eyebrow { margin-bottom: min(2.4svh, 1.2rem); font-size: clamp(0.62rem, min(0.9vw, 1.5svh), 0.78rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   h1 { font-size: clamp(1.6rem, min(4.4vw, 7.5svh), 4rem); line-height: 1.06; letter-spacing: -0.01em; max-width: 18em; text-wrap: balance; }
-  .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(4svh, 2.2rem); max-width: 36em; color: #f1f0ea; text-wrap: balance; }
+  .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(4svh, 2.2rem); max-width: 50em; color: #f1f0ea; text-wrap: balance; }
+  .btn { padding: 0.6rem 1.05rem; font-size: 0.85rem; gap: 0.4rem; }
+  .btn .icon-arrow { width: 15px; height: 15px; }
   @media (max-width: 640px) {
     h1 { font-size: clamp(1.5rem, min(8.4vw, 5.5svh), 2.6rem); }
     .lede { font-size: clamp(0.9rem, min(4vw, 2.2svh), 1.05rem); }
