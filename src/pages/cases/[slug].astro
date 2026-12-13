@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const { item, next } = Astro.props;
 ---
-<Base title={item.title} description={item.summary}>
+<Base title={`${item.title}: case de ${item.category}`} description={item.summary}>
   <article class="case" data-theme="dark">
     <h1 class="sr-only">{item.title}</h1>
     <!-- capa em tela cheia: entra com fade + leve zoom, e no scroll desce mais devagar (parallax) -->

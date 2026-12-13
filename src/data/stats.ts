@@ -9,10 +9,11 @@ const demo: Stat[] = [
 ];
 export const stats: Stat[] = real.length ? real : DEMO ? demo : [];
 export const about = {
-  title: 'A casa por trás das marcas',
-  paragraphs: [
-    'A Logo House é um estúdio de branding e identidade visual dedicado a criar marcas autênticas.',
-    'Trabalhamos com estratégia antes de estética: entendemos o negócio, o público e o propósito para desenhar uma identidade que sustenta o crescimento da empresa.',
-    'Texto provisório: substitua pela história real do estúdio e de quem o lidera.',
+  title: 'Sobre a Logo House',
+  rows: [
+    { label: 'Quem somos', text: 'Um estúdio de branding focado em uma coisa: fazer a sua marca parecer tão boa quanto o seu negócio realmente é. Unimos estratégia e design para criar marcas que o cliente reconhece, confia e escolhe.' },
+    { label: 'O que fazemos', text: 'Rebranding, criação de logotipo, identidade visual completa, naming, manual de marca, papelaria, embalagens e sinalização.' },
+    { label: 'Para quem', text: 'Empresas que cresceram e sentem que a marca ficou para trás, e negócios novos que querem começar já com cara de líderes do mercado.' },
+    { label: 'Como trabalhamos', text: 'Diagnóstico do negócio, estratégia de posicionamento, criação e entrega com todos os arquivos e um guia de uso. Você acompanha cada etapa.' },
   ],
 };

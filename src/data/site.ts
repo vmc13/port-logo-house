@@ -2,9 +2,9 @@
 const B = import.meta.env.BASE_URL;
 export const site = {
   name: 'Logo House',
-  tagline: 'Criando marcas autênticas',
+  tagline: 'Estúdio de Branding, Rebranding e Criação de Logo',
   description:
-    'Logo House Studio: branding e identidade visual estratégica para a sua empresa. Solicite seu orçamento.',
+    'Estúdio de branding especializado em rebranding, criação de logotipo e identidade visual para empresas que querem ser lembradas e valorizadas. Peça seu orçamento sem compromisso.',
   instagram: 'https://instagram.com/logohouse.studio',
   instagramHandle: '@logohouse.studio',
   email: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
@@ -23,7 +23,7 @@ export const site = {
   // Vídeo do hero no mobile (tela cheia, sem áudio). null = wordmark no lugar.
   heroVideo: null as string | null,
   // Imagem da seção Sobre. null = placeholder.
-  aboutImage: null as string | null,
+  aboutImage: `${B}assets/img/sobre.svg` as string | null, // PROVISÓRIO: troque pela foto real
 };
 
 // Dados de demonstração (clientes, depoimentos, indicadores) só aparecem com PUBLIC_DEMO_DATA=1.

@@ -3,13 +3,17 @@ import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { faq } from '../data/faq';
 ---
-<Base title="Orçamento" description="Solicite um orçamento de branding e identidade visual à Logo House." footerCta={false}>
+<Base title="Orçamento de Rebranding, Logo e Identidade Visual" description="Peça um orçamento sem compromisso para rebranding, criação de logotipo ou identidade visual. Conte sobre o seu negócio e receba uma proposta da Logo House." footerCta={false}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  })} />
   <section class="orc" data-theme="dark">
     <div class="container layout">
       <div class="intro">
         <nav class="crumb" aria-label="Você está em"><a href={import.meta.env.BASE_URL}>Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Orçamento</span></nav>
         <h1 class="section-title reveal">Dê uma casa à sua marca.</h1>
-        <p class="section-lede reveal" style="--i:1">Conte um pouco sobre o seu negócio e o que você precisa. Analisamos o briefing e retornamos com uma proposta.</p>
+        <p class="section-lede reveal" style="--i:1">Conte sobre o seu negócio e o que você precisa: rebranding, logotipo, identidade visual ou ainda não sabe. A gente analisa e responde com uma proposta sob medida, sem compromisso.</p>
       </div>
       <div class="formwrap reveal" style="--i:2"><QuoteForm /></div>
     </div>

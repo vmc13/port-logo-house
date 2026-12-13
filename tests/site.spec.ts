@@ -10,7 +10,7 @@ const skipIntro = async (p: Page) => {
 const isMobile = (p: Page) => (p.viewportSize()?.width ?? 1440) < 761;
 
 test.describe('rotas e escopo', () => {
-  for (const [path, h1] of [['/', /marcas autênticas/], ['/cases/', /Cases/], ['/cases/case-02/', /Nome do cliente 02/], ['/orcamento/', /Dê uma casa/]] as const) {
+  for (const [path, h1] of [['/', /marcas autênticas/], ['/cases/', /Cases/], ['/cases/norte-advocacia/', /Norte Advocacia/], ['/orcamento/', /Dê uma casa/]] as const) {
     test(`abre direto ${path}`, async ({ page }) => {
       const r = await page.goto(path);
       expect(r?.status()).toBe(200);
@@ -24,13 +24,13 @@ test.describe('rotas e escopo', () => {
     for (const id of ['#depoimentos', '#solucoes']) await expect(page.locator(id)).toHaveCount(0);
   });
   test('voltar/avançar/recarregar numa rota de case', async ({ page }) => {
-    await page.goto('/cases/case-03/');
+    await page.goto('/cases/vela-pilates/');
     await page.getByRole('link', { name: /Próximo/ }).click();
-    await expect(page).toHaveURL(/case-04/);
+    await expect(page).toHaveURL(/brasa-burger/);
     await page.goBack();
-    await expect(page).toHaveURL(/case-03/);
+    await expect(page).toHaveURL(/vela-pilates/);
     await page.goForward();
-    await expect(page).toHaveURL(/case-04/);
+    await expect(page).toHaveURL(/brasa-burger/);
     await page.reload();
     await expect(page.locator('h1')).toContainText('Nome do cliente 04');
   });
@@ -93,7 +93,7 @@ test.describe('home', () => {
     const cards = page.locator('#cases .card');
     await expect(cards).toHaveCount(4);
     await cards.nth(2).click();
-    await expect(page).toHaveURL(/\/cases\/case-03\//);
+    await expect(page).toHaveURL(/\/cases\/vela-pilates\//);
   });
 
   test('faixas: cópias escondidas, pausa e duração por largura', async ({ page }) => {
