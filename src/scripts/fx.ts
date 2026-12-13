@@ -55,10 +55,21 @@ function trail() {
 function reveal() {
   const els = document.querySelectorAll<HTMLElement>('.reveal');
   if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in-view')); return; }
+  // Títulos começam recortados (clip-path), e o observer não enxerga área recortada:
+  // observa o elemento pai e revela o título por ele.
+  const owner = new Map<Element, HTMLElement[]>();
+  els.forEach((e) => {
+    const t = e.classList.contains('section-title') && e.parentElement ? e.parentElement : e;
+    owner.set(t, [...(owner.get(t) ?? []), e]);
+  });
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  els.forEach((e) => io.observe(e));
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      owner.get(en.target)?.forEach((e) => e.classList.add('in-view'));
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' }); // dispara quando o topo passa de 88% da tela
+  owner.forEach((_, t) => io.observe(t));
 }
 
 function countUp() {

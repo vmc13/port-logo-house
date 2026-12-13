@@ -51,8 +51,27 @@ section[id], [id].anchor { scroll-margin-top: var(--header-offset); }
 .icon-arrow path { vector-effect: non-scaling-stroke; }
 
 /* revelação em cascata (só quando há JS) */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); transition-delay: calc(var(--i, 0) * 120ms); }
-.js .reveal.in-view { opacity: 1; transform: none; }
+.js .reveal {
+  opacity: 0; transform: translateY(28px); filter: blur(8px);
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), filter 1s var(--ease-out), clip-path 1.2s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.js .reveal.in-view { opacity: 1; transform: none; filter: none; }
+/* títulos sobem de dentro de uma máscara */
+.js .section-title.reveal { filter: none; transform: translateY(0.5em); clip-path: inset(0 0 100% 0); }
+.js .section-title.reveal.in-view { transform: none; clip-path: inset(0 0 -0.2em 0); }
+
+/* imagens: cortina de baixo para cima + zoom assentando; parallax nativo do navegador ao rolar */
+.js .reveal .curtain { clip-path: inset(18% 0 0 0); transition: clip-path 1.4s var(--ease-out); transition-delay: inherit; }
+.js .reveal .curtain > * { scale: 1.18; transition: scale 1.8s var(--ease-out); transition-delay: inherit; }
+.js .reveal.in-view .curtain { clip-path: inset(0); }
+.js .reveal.in-view .curtain > * { scale: 1; }
+@supports (animation-timeline: view()) {
+  .parallax > * { animation: parallax linear both; animation-timeline: view(); }
+  @keyframes parallax { from { translate: 0 -7%; } to { translate: 0 7%; } }
+  .parallax { overflow: hidden; }
+  .parallax > img, .parallax > [data-placeholder] { height: 114% !important; margin-top: -7%; }
+}
 
 /* entrada do hero: espera a intro sair (html.intro-active pausa) */
 @keyframes heroIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -71,7 +90,9 @@ section[id], [id].anchor { scroll-margin-top: var(--header-offset); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .section-title.reveal { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+  .js .reveal .curtain, .js .reveal .curtain > * { clip-path: none; scale: 1; transition: none; }
+  .parallax > * { animation: none !important; }
   .hero-in { opacity: 1; animation: none; }
   .dab { display: none; }
 }
