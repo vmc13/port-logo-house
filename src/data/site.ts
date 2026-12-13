@@ -15,9 +15,11 @@ export const site = {
   ],
   // Orçamento vai direto pro WhatsApp, com mensagem pronta.
   cta: {
-    label: 'Orçamento',
+    label: 'Contato',
     href: `https://wa.me/5586999652446?text=${encodeURIComponent('Olá! Vim pelo site e quero um orçamento.')}`,
   },
+  // Formulário de briefing (Respondi): base para montar o orçamento.
+  briefing: 'https://form.respondi.app/xybOfET9',
   // Vídeo da intro (logo animado, sem áudio). Se o arquivo não existir, entra a animação CSS provisória.
   introVideo: { src: `${B}assets/video/logo-intro.mp4`, poster: `${B}assets/img/logo-intro-poster.jpg` },
   // Vídeo do hero no mobile (tela cheia, sem áudio). null = wordmark no lugar.

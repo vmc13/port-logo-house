@@ -5,7 +5,6 @@ import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 import { site } from '../data/site';
 // URL final da fonte, para pré-carregar antes do CSS pedir (evita o texto piscar com outra fonte)
-import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props { title?: string; description?: string; intro?: boolean; footerCta?: boolean; noindex?: boolean; image?: string; imageAlt?: string }
 const B = import.meta.env.BASE_URL;
@@ -52,7 +51,7 @@ const full = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagl
     {!own && <meta property="og:image:height" content="630" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${B}assets/fonts/almarena-500.otf`} as="font" type="font/otf" crossorigin />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(org)} />

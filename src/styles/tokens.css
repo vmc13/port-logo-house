@@ -21,7 +21,7 @@
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 
   /* tipografia */
-  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Almarena', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-h1: clamp(2.2rem, 5.2vw, 4.2rem);
   --fs-h2: clamp(2.07rem, 1.2rem + 3.4vw, 3.44rem);
   --fs-lede: clamp(1.05rem, 1.6vw, 1.25rem);
