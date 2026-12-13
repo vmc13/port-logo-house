@@ -6,76 +6,112 @@ import { cases } from '../../data/cases';
 export function getStaticPaths() {
   return cases.map((c, i) => ({
     params: { slug: c.slug },
-    props: { item: c, prev: cases[(i - 1 + cases.length) % cases.length], next: cases[(i + 1) % cases.length] },
+    props: { item: c, next: cases[(i + 1) % cases.length] },
   }));
 }
-const { item, prev, next } = Astro.props;
+const { item, next } = Astro.props;
 ---
 <Base title={item.title} description={item.summary}>
-  <article class="case" data-theme="light">
-    <header class="top container">
-      <nav class="crumb" aria-label="Você está em"><a href={import.meta.env.BASE_URL}>Início</a> <span aria-hidden="true">/</span> <a href={`${import.meta.env.BASE_URL}cases/`}>Cases</a> <span aria-hidden="true">/</span> <span aria-current="page">{item.title}</span></nav>
-      <h1 class="section-title reveal">{item.title}</h1>
-      <p class="sum reveal" style="--i:1">{item.summary}</p>
-    </header>
-
-    <div class="container">
-      <div class="cover reveal" style="--i:2">
+  <article class="case" data-theme="dark">
+    <h1 class="sr-only">{item.title}</h1>
+    <!-- capa em tela cheia: entra com fade + leve zoom, e no scroll desce mais devagar (parallax) -->
+    <div class="cover-wrap">
+      <div class="cover" data-parallax>
         {item.cover
           ? <img src={item.cover} alt={`Capa do case ${item.title}`} width="1920" height="1080" fetchpriority="high" />
-          : <MediaPlaceholder label={`Capa — ${item.title}`} ratio="16 / 9" tone={item.slug.length * 9} />}
+          : <MediaPlaceholder label={`Capa — ${item.title}`} tone={item.slug.length * 9} />}
       </div>
-
-      <section class="intro" aria-label="Apresentação do projeto">
-        <dl class="facts">
-          <div><dt>Categoria</dt><dd>{item.category}</dd></div>
-          <div><dt>Ano</dt><dd>{item.year}</dd></div>
-          <div><dt>Serviços</dt><dd>{item.services.join(', ')}</dd></div>
-        </dl>
-        <div class="text">{item.description.map((p) => <p class="reveal">{p}</p>)}</div>
-      </section>
-
-      <section class="gallery" aria-label="Galeria do projeto">
-        {item.gallery.map((g, i) => (
-          <figure class={`g reveal ${i % 3 === 0 ? 'wide' : ''}`}>
-            {g
-              ? <img src={g} alt={`${item.title} — imagem ${i + 1}`} width="1600" height="1000" loading="lazy" decoding="async" />
-              : <MediaPlaceholder label={`Galeria ${i + 1} — ${item.title}`} ratio={i % 3 === 0 ? '16 / 9' : '4 / 3'} tone={i * 20} />}
-          </figure>
-        ))}
-      </section>
-
-      <nav class="pn" aria-label="Navegação entre cases">
-        <a href={`${import.meta.env.BASE_URL}cases/${prev.slug}/`} rel="prev"><small>Anterior</small><span>{prev.title}</span></a>
-        <a href={`${import.meta.env.BASE_URL}cases/`} class="all">Todos os cases</a>
-        <a href={`${import.meta.env.BASE_URL}cases/${next.slug}/`} rel="next" class="nx"><small>Próximo</small><span>{next.title}</span></a>
-      </nav>
     </div>
+
+    <section class="info container" aria-label="Sobre o projeto">
+      <dl class="facts">
+        <div class="reveal"><dt>Cliente</dt><dd>{item.title}</dd></div>
+        <div class="reveal" style="--i:1"><dt>Categoria</dt><dd>{item.category}</dd></div>
+        <div class="reveal" style="--i:2"><dt>Ano</dt><dd>{item.year}</dd></div>
+        <div class="reveal" style="--i:3"><dt>Sobre o projeto</dt><dd>{item.summary}</dd></div>
+      </dl>
+      <div class="about">
+        <h2 class="label reveal">Sobre a marca</h2>
+        {item.description.map((p, i) => <p class="reveal" style={`--i:${i + 1}`}>{p}</p>)}
+      </div>
+    </section>
+
+    <section class="gallery" aria-label="Galeria do projeto">
+      {item.gallery.map((g, i) => (
+        <figure class="g reveal-img">
+          {g
+            ? <img src={g} alt={`${item.title} — imagem ${i + 1}`} width="1920" height="1200" loading="lazy" decoding="async" />
+            : <MediaPlaceholder label={`Galeria ${i + 1} — ${item.title}`} ratio="16 / 10" tone={i * 20} />}
+        </figure>
+      ))}
+    </section>
+
+    <nav class="next container" aria-label="Próximo case">
+      <a href={`${import.meta.env.BASE_URL}cases/${next.slug}/`} rel="next" class="reveal">
+        <small>Próximo projeto</small>
+        <span>{next.title}</span>
+      </a>
+      <a class="all reveal" style="--i:1" href={`${import.meta.env.BASE_URL}cases/`}>Todos os cases</a>
+    </nav>
   </article>
 </Base>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // galeria: cada imagem aparece com fade + zoom suave ao entrar na tela
+  const imgs = document.querySelectorAll<HTMLElement>('.reveal-img');
+  if (reduced || !('IntersectionObserver' in window)) imgs.forEach((e) => e.classList.add('in-view'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+    }), { threshold: 0.15 });
+    imgs.forEach((e) => io.observe(e));
+  }
+  // capa: parallax leve
+  const cover = document.querySelector<HTMLElement>('[data-parallax]');
+  if (cover && !reduced) {
+    let t = false;
+    addEventListener('scroll', () => {
+      if (t) return; t = true;
+      requestAnimationFrame(() => { t = false; cover.style.setProperty('--y', `${Math.min(scrollY, innerHeight) * 0.25}px`); });
+    }, { passive: true });
+  }
+</script>
+
 <style>
-  .case { background: var(--light-bg); color: var(--light-fg); padding: 9rem 0 var(--section-y); margin-top: calc(-1 * var(--header-h)); }
-  .crumb { font-size: 0.85rem; color: var(--light-faint); margin-bottom: 1.5rem; }
-  .crumb a { color: var(--light-soft); }
-  h1 { color: #111; }
-  .sum { color: var(--light-soft); font-size: var(--fs-lede); max-width: 48ch; margin: 1rem 0 2.5rem; }
-  .cover { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: var(--light-card); }
-  .cover img { width: 100%; height: 100%; object-fit: cover; }
-  .intro { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 3rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-  .facts { margin: 0; display: grid; gap: 1.2rem; align-content: start; }
-  dt { font-size: 0.8rem; color: var(--light-faint); text-transform: uppercase; letter-spacing: 0.08em; }
-  dd { margin: 0.2rem 0 0; font-weight: 500; }
-  .text { display: grid; gap: 1rem; font-size: 1.15rem; line-height: 1.55; max-width: 62ch; }
-  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
-  .g { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--light-card); }
-  .g.wide { grid-column: 1 / -1; }
-  .g img { width: 100%; height: auto; }
-  .pn { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--light-line); margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; flex-wrap: wrap; }
-  .pn a { text-decoration: none; display: grid; gap: 0.15rem; }
-  .pn small { color: var(--light-faint); font-size: 0.8rem; }
-  .pn span { font-weight: 500; font-size: 1.1rem; }
-  .pn a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-  .nx { text-align: right; }
-  .all { background: var(--light-card); border: 1px solid #d8d8d5; border-radius: var(--radius); padding: 0.75rem 1.2rem; font-weight: 600; font-size: 0.88rem; }
-  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; gap: 1.6rem; } .gallery { grid-template-columns: 1fr; } .pn { justify-content: center; } .all { order: 3; width: 100%; text-align: center; } }
+  .case { background: #0f0f0f; color: var(--fg); padding-bottom: var(--section-y); }
+  .cover-wrap { padding: 0 clamp(0.75rem, 1.4vw, 1.25rem); }
+  .cover {
+    --y: 0px; height: calc(100svh - var(--header-h) - clamp(0.75rem, 1.4vw, 1.25rem)); min-height: 22rem; overflow: hidden; background: var(--bg-card);
+    animation: coverIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) both 0.1s;
+  }
+  .cover > :global(*) { width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--y)) scale(1.08); }
+  @keyframes coverIn { from { opacity: 0; clip-path: inset(6% 4% 0 4%); } to { opacity: 1; clip-path: inset(0); } }
+
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .facts { margin: 0; display: grid; gap: 1.4rem; align-content: start; }
+  dt, .label { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; color: var(--fg-faint); letter-spacing: 0; margin: 0; }
+  dd { margin: 0.25rem 0 0; font-size: 0.95rem; max-width: 40ch; }
+  .about { display: grid; gap: 0.9rem; align-content: start; font-size: 0.95rem; line-height: 1.55; max-width: 48ch; }
+  .about .label { margin-bottom: -0.5rem; }
+
+  .gallery { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); padding-inline: clamp(0.75rem, 1.4vw, 1.25rem); }
+  .g { margin: 0; overflow: hidden; background: var(--bg-card); }
+  .g > :global(*) { width: 100%; height: auto; }
+  .js .reveal-img > :global(*) { opacity: 0; transform: scale(1.06); transition: opacity 1.2s var(--ease), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .js .reveal-img:global(.in-view) > :global(*) { opacity: 1; transform: none; }
+
+  .next { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; padding-top: clamp(3rem, 7vw, 5rem); }
+  .next a { text-decoration: none; }
+  .next small { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--fg-faint); }
+  .next span { display: block; font-size: var(--fs-h2); line-height: 1; letter-spacing: -0.045em; font-weight: 500; text-transform: uppercase; transition: color 0.3s; }
+  .next a:hover span { color: var(--accent); }
+  .all { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; color: var(--fg-faint); }
+  .all:hover { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .info { grid-template-columns: 1fr; }
+    .cover { height: 70svh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cover { animation: none; } }
 </style>
