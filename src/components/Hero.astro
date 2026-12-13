@@ -1,95 +1,55 @@
 ---
 import { site } from '../data/site';
-// Desktop: wordmark gigante que entra desfocado da direita e, no scroll, desce, desfoca e some.
-// Mobile: vídeo em tela cheia (site.heroVideo); sem vídeo, o wordmark em duas linhas.
-const mark = (
-  '<svg class="hm" viewBox="150 105 530 635" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M170 295 490 125 660 210V720L490 610H170ZM290 365V495H540L625 550V320L490 255Z"/></svg>'
-);
+const external = site.cta.href.startsWith('http');
 ---
 <section class="hero" id="topo" data-theme="dark">
-  {site.heroVideo && (
-    <video class="reel" src={site.heroVideo} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-  )}
-  <div class:list={['stage', { 'has-reel': site.heroVideo }]} aria-hidden="true">
-    <p class="wm"><span>LOGO</span><Fragment set:html={mark} /><span>HOUSE</span></p>
+  <div class="bg" aria-hidden="true">
+    <!-- Textura derivada da marca: volumes em forma de casa. -->
+    <svg class="shapes" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMax slice" focusable="false">
+      <defs>
+        <linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        <linearGradient id="hy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd400" stop-opacity=".22" /><stop offset="1" stop-color="#ffd400" stop-opacity="0" /></linearGradient>
+      </defs>
+      <path d="M640 80 960 330V700H320V330Z" fill="url(#hf)" />
+      <path d="M640 80 960 330H320Z" fill="url(#hy)" />
+      <path d="M640 80 960 330V700H320V330Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5" />
+      <path d="M190 330 400 500V700H-20V500Z" fill="url(#hf)" />
+      <path d="M190 330 400 500V700H-20V500Z" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5" />
+    </svg>
   </div>
-  <div class="copy container">
-    <div class="lead">
-    <h1 class="hero-in" style="--i:6"><span class="eyebrow">Estúdio de branding e rebranding</span> Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
-    <a class="btn btn-accent hero-in" style="--i:8" href={site.cta.href} target={site.cta.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
-      Pedir orçamento
-      <svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg>
-    </a>
+  <div class="container inner">
+    <span class="eyebrow hero-in" style="--i:0">Estúdio de branding e rebranding</span>
+    <h1 class="hero-in" style="--i:1">Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
+    <p class="lede hero-in" style="--i:2">Desenvolvemos marcas únicas através do design. Da essência ao posicionamento visual, cada detalhe é pensado para conectar marcas às pessoas.</p>
+    <div class="hero-in" style="--i:3">
+      <a class="btn btn-glass" href={site.cta.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+        <svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg>
+        Pedir orçamento
+      </a>
     </div>
-    <p class="lede hero-in" style="--i:7">Desenvolvemos marcas únicas através do design. Da essência ao posicionamento visual, cada detalhe é pensado para conectar marcas às pessoas.</p>
   </div>
 </section>
-
-<script>
-  // Progresso do scroll (0 → 1 ao longo da altura do hero) vira --p; o CSS faz o resto.
-  const hero = document.querySelector<HTMLElement>('.hero');
-  if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    const set = () => {
-      ticking = false;
-      hero.style.setProperty('--p', String(Math.min(1, Math.max(0, scrollY / hero.offsetHeight))));
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
-    set();
-  }
-</script>
-
 <style>
   .hero {
-    --p: 0;
-    position: relative; overflow: hidden; height: 100svh; min-height: 32rem; background: #0f0f0f;
-    margin-top: calc(-1 * var(--header-h)); display: flex; flex-direction: column;
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    height: 100svh; min-height: 22rem;
+    margin-top: calc(-1 * var(--header-h)); /* o fundo passa por baixo do cabeçalho */
+    padding-block: var(--header-h) 2svh; /* centro óptico: compensa o cabeçalho */
   }
-  .stage { flex: 1; display: grid; place-items: center; padding-inline: var(--gutter); }
-  .wm {
-    display: flex; align-items: center; gap: 0.04em; margin: 0; white-space: nowrap; line-height: 1;
-    font-size: 12.4vw; font-weight: 500; letter-spacing: -0.06em; color: #fff;
-    /* scroll: desce mais devagar que a página, desfoca e apaga */
-    transform: translateY(calc(var(--p) * 38vh)) scale(calc(1 - var(--p) * 0.12));
-    filter: blur(calc(var(--p) * 16px)); opacity: calc(1 - var(--p) * 0.9);
+  /* tudo escala pelo menor lado da tela (vw ou svh), então cabe em qualquer tamanho e zoom */
+  .bg { position: absolute; inset: 0; z-index: -1; background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 45%, #0a0a09 100%),
+      radial-gradient(60% 55% at 78% 62%, rgba(255, 212, 0, 0.16), transparent 70%),
+      radial-gradient(50% 60% at 12% 80%, rgba(255, 212, 0, 0.07), transparent 70%),
+      #0a0a09; }
+  .shapes { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .eyebrow { margin-bottom: min(2.4svh, 1.2rem); font-size: clamp(0.62rem, min(0.9vw, 1.5svh), 0.78rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  h1 { font-size: clamp(1.6rem, min(4.4vw, 7.5svh), 4rem); line-height: 1.06; letter-spacing: -0.01em; max-width: 18em; text-wrap: balance; }
+  .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(4svh, 2.2rem); max-width: 36em; color: #f1f0ea; text-wrap: balance; }
+  @media (max-width: 640px) {
+    h1 { font-size: clamp(1.5rem, min(8.4vw, 5.5svh), 2.6rem); }
+    .lede { font-size: clamp(0.9rem, min(4vw, 2.2svh), 1.05rem); }
   }
-  .wm > * { animation: wmIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.15s + var(--d, 0) * 0.08s); }
-  .wm > :nth-child(2) { --d: 1; } .wm > :nth-child(3) { --d: 2; }
-  .wm :global(.hm) { height: 0.74em; width: auto; color: var(--accent); margin-inline: 0.05em 0.03em; }
-  :global(.intro-active) .wm > * { animation-play-state: paused; }
-  @keyframes wmIn {
-    from { opacity: 0; filter: blur(22px); transform: translateX(14vw); }
-    to { opacity: 1; filter: blur(0); transform: none; }
-  }
-
-  .copy {
-    width: 100%; display: flex; justify-content: space-between; align-items: end; gap: 2rem;
-    padding-bottom: clamp(1.5rem, 3.5vw, 2.5rem); opacity: calc(1 - var(--p) * 2);
-  }
-  .lead { display: grid; justify-items: start; gap: 0.9rem; }
-  .eyebrow { display: block; margin-bottom: 0.9rem; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
-  .lead .btn { margin-top: 0.4rem; }
-  h1 { font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.35; font-weight: 500; max-width: 26ch; text-wrap: balance; }
-  .lede { font-size: 0.9rem; line-height: 1.5; color: var(--fg-faint); max-width: 40ch; text-align: right; }
-
-  .reel { display: none; }
-
-  @media (max-width: 760px) {
-    .wm { flex-direction: column; align-items: flex-start; font-size: 29vw; line-height: 0.86; gap: 0; }
-    .wm :global(.hm) { order: 3; height: 0.6em; margin: 0.12em 0 0; }
-    .wm > * { animation-name: wmInM; }
-    .stage { place-items: center start; }
-    .copy { flex-direction: column; align-items: start; gap: 0.8rem; }
-    .lede { text-align: left; }
-    /* com vídeo, o mobile mostra o reel em tela cheia no lugar do wordmark */
-    .reel { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fadeIn 1.4s ease both 0.2s; }
-    .stage.has-reel { visibility: hidden; }
-    .hero:has(.reel) .copy { position: relative; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); padding-top: 4rem; }
-  }
-  @keyframes wmInM { from { opacity: 0; filter: blur(18px); transform: translateY(0.3em); } to { opacity: 1; filter: blur(0); transform: none; } }
-  @keyframes fadeIn { from { opacity: 0; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wm > *, .reel { animation: none; }
-  }
+  @media (max-width: 400px) { .inner { padding-inline: 0.6rem; } }
 </style>
