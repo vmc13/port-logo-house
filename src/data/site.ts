@@ -8,15 +8,15 @@ export const site = {
   instagram: 'https://instagram.com/logohouse.studio',
   instagramHandle: '@logohouse.studio',
   email: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
-  whatsapp: import.meta.env.PUBLIC_WHATSAPP || '',
+  whatsapp: '5586999652446',
   nav: [
     { label: 'Cases', href: `${B}#cases` },
     { label: 'Sobre', href: `${B}#sobre` },
   ],
-  // Orçamento vai direto pro WhatsApp; sem número configurado, cai na página de orçamento.
+  // Orçamento vai direto pro WhatsApp, com mensagem pronta.
   cta: {
     label: 'Orçamento',
-    href: import.meta.env.PUBLIC_WHATSAPP ? `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP}` : `${B}orcamento/`,
+    href: `https://wa.me/5586999652446?text=${encodeURIComponent('Olá! Vim pelo site e quero um orçamento.')}`,
   },
   // Vídeo da intro (logo animado, sem áudio). Se o arquivo não existir, entra a animação CSS provisória.
   introVideo: { src: `${B}assets/video/logo-intro.mp4`, poster: `${B}assets/img/logo-intro-poster.jpg` },

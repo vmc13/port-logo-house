@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
       <div class="cta">
         <h2 class="section-title reveal">Sua marca está à altura do seu negócio?</h2>
         <p class="section-lede reveal" style="--i:1">Se a resposta for não, é hora de um rebranding. Criando do zero ou renovando uma marca que ficou para trás, a gente desenha uma identidade que faz o cliente certo confiar em você antes da primeira conversa. Fale com a gente e receba uma proposta sem compromisso.</p>
-        <a class="btn btn-accent reveal" style="--i:2" href={site.cta.href}>
+        <a class="btn btn-accent reveal" style="--i:2" href={site.cta.href} target="_blank" rel="noopener noreferrer">
           Quero meu orçamento
           <svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg>
         </a>
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
       <nav aria-label="Rodapé">
         {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
         <a href={`${import.meta.env.BASE_URL}cases/`}>Todos os cases</a>
-        <a href={site.cta.href}>Orçamento</a>
+        <a href={site.cta.href} target="_blank" rel="noopener noreferrer">Orçamento</a>
         <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (abre em nova aba)</span></a>
         {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
       </nav>
