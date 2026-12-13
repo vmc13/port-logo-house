@@ -1,22 +1,10 @@
 ---
 import { site } from '../data/site';
+const bg = `url(${import.meta.env.BASE_URL}assets/img/hero-bg.webp)`;
 const external = site.cta.href.startsWith('http');
 ---
 <section class="hero" id="topo" data-theme="dark">
-  <div class="bg" aria-hidden="true">
-    <!-- Textura derivada da marca: volumes em forma de casa. -->
-    <svg class="shapes" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMax slice" focusable="false">
-      <defs>
-        <linearGradient id="hf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-        <linearGradient id="hy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd400" stop-opacity=".22" /><stop offset="1" stop-color="#ffd400" stop-opacity="0" /></linearGradient>
-      </defs>
-      <path d="M640 80 960 330V700H320V330Z" fill="url(#hf)" />
-      <path d="M640 80 960 330H320Z" fill="url(#hy)" />
-      <path d="M640 80 960 330V700H320V330Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5" />
-      <path d="M190 330 400 500V700H-20V500Z" fill="url(#hf)" />
-      <path d="M190 330 400 500V700H-20V500Z" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5" />
-    </svg>
-  </div>
+  <div class="bg" aria-hidden="true" style={`--bg:${bg}`}></div>
   <div class="container inner">
     <span class="eyebrow hero-in" style="--i:0">Estúdio de branding e rebranding</span>
     <h1 class="hero-in" style="--i:1">Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
@@ -38,11 +26,8 @@ const external = site.cta.href.startsWith('http');
   }
   /* tudo escala pelo menor lado da tela (vw ou svh), então cabe em qualquer tamanho e zoom */
   .bg { position: absolute; inset: 0; z-index: -1; background:
-      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 45%, #0a0a09 100%),
-      radial-gradient(60% 55% at 78% 62%, rgba(255, 212, 0, 0.16), transparent 70%),
-      radial-gradient(50% 60% at 12% 80%, rgba(255, 212, 0, 0.07), transparent 70%),
+      var(--bg) center / cover no-repeat,
       #0a0a09; }
-  .shapes { position: absolute; inset: 0; width: 100%; height: 100%; }
   .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .eyebrow { margin-bottom: min(2.4svh, 1.2rem); font-size: clamp(0.62rem, min(0.9vw, 1.5svh), 0.78rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   h1 { font-size: clamp(1.6rem, min(4.4vw, 7.5svh), 4rem); line-height: 1.06; letter-spacing: -0.01em; max-width: 18em; text-wrap: balance; }
