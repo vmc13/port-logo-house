@@ -15,8 +15,7 @@ const mark = (
   </div>
   <div class="copy container">
     <div class="lead">
-    <p class="eyebrow hero-in" style="--i:5">Estúdio de branding e rebranding</p>
-    <h1 class="hero-in" style="--i:6">Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
+    <h1 class="hero-in" style="--i:6"><span class="eyebrow">Estúdio de branding e rebranding</span> Marcas autênticas são construídas com estratégia, propósito e personalidade.</h1>
     <a class="btn btn-accent hero-in" style="--i:8" href={site.cta.href} target={site.cta.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
       Pedir orçamento
       <svg class="icon-arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" /></svg>
@@ -68,7 +67,7 @@ const mark = (
     padding-bottom: clamp(1.5rem, 3.5vw, 2.5rem); opacity: calc(1 - var(--p) * 2);
   }
   .lead { display: grid; justify-items: start; gap: 0.9rem; }
-  .eyebrow { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .eyebrow { display: block; margin-bottom: 0.9rem; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .lead .btn { margin-top: 0.4rem; }
   h1 { font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.35; font-weight: 500; max-width: 26ch; text-wrap: balance; }
   .lede { font-size: 0.9rem; line-height: 1.5; color: var(--fg-faint); max-width: 40ch; text-align: right; }
