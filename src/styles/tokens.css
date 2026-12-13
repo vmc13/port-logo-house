@@ -34,7 +34,8 @@
   --section-y: clamp(3rem, 7vw, 5rem);
   --radius: 8px;
   --radius-lg: 24px;
-  --header-offset: 6rem;
+  --header-offset: 5rem;
+  --header-h: 4rem;
 
   /* movimento */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);

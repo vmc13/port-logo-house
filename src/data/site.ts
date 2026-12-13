@@ -11,14 +11,17 @@ export const site = {
   whatsapp: import.meta.env.PUBLIC_WHATSAPP || '',
   nav: [
     { label: 'Cases', href: `${B}#cases` },
-    { label: 'Soluções', href: `${B}#solucoes` },
     { label: 'Sobre', href: `${B}#sobre` },
   ],
-  cta: { label: 'Orçamento', href: `${B}orcamento/` },
+  // Orçamento vai direto pro WhatsApp; sem número configurado, cai na página de orçamento.
+  cta: {
+    label: 'Orçamento',
+    href: import.meta.env.PUBLIC_WHATSAPP ? `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP}` : `${B}orcamento/`,
+  },
   // Vídeo da intro (logo animado, sem áudio). Se o arquivo não existir, entra a animação CSS provisória.
   introVideo: { src: `${B}assets/video/logo-intro.mp4`, poster: `${B}assets/img/logo-intro-poster.jpg` },
-  // Textura do hero. null = fundo provisório em CSS.
-  heroImage: null as string | null,
+  // Vídeo do hero no mobile (tela cheia, sem áudio). null = wordmark no lugar.
+  heroVideo: null as string | null,
   // Imagem da seção Sobre. null = placeholder.
   aboutImage: null as string | null,
 };

@@ -17,11 +17,11 @@ test.describe('rotas e escopo', () => {
       await expect(page.locator('h1')).toContainText(h1);
     });
   }
-  test('home sem Metodologia / A chegada ao topo / escalada', async ({ page }) => {
+  test('home só com hero, cases, sobre, clientes e CTA', async ({ page }) => {
     await page.goto('/');
     const html = await page.content();
     for (const t of ['Metodologia', 'chegada ao topo', 'climb']) expect(html).not.toContain(t);
-    await expect(page.locator('#depoimentos')).toBeAttached(); // depoimentos permanecem
+    for (const id of ['#depoimentos', '#solucoes']) await expect(page.locator(id)).toHaveCount(0);
   });
   test('voltar/avançar/recarregar numa rota de case', async ({ page }) => {
     await page.goto('/cases/case-03/');
@@ -89,27 +89,11 @@ test.describe('home', () => {
     await expect(page.locator('[data-layer="default"]')).toHaveClass(/is-on/);
   });
 
-  test('cases: arrastar não abre o link; clique abre', async ({ page }) => {
-    test.skip(isMobile(page), 'arraste com mouse é desktop');
-    const grid = page.locator('[data-carousel]');
-    await grid.scrollIntoViewIfNeeded();
-    const box = (await page.locator('[data-carousel] a').first().boundingBox())!;
-    await page.mouse.move(box.x + 200, box.y + 100);
-    await page.mouse.down();
-    await page.mouse.move(box.x - 150, box.y + 100, { steps: 8 });
-    await page.mouse.up();
-    await expect(page).toHaveURL(/\/$/);
-    expect(await grid.evaluate((e) => e.scrollLeft)).toBeGreaterThan(50);
-    await expect(page.locator('.prev')).toHaveClass(/visible/);
-    await page.locator('[data-carousel] a').nth(2).click();
-    await expect(page).toHaveURL(/\/cases\/case-0\d\//);
-  });
-
-  test('cases: seta avança o carrossel', async ({ page }) => {
-    const grid = page.locator('[data-carousel]');
-    await grid.scrollIntoViewIfNeeded();
-    await page.locator('.next').click();
-    await expect.poll(() => grid.evaluate((e) => e.scrollLeft)).toBeGreaterThan(100);
+  test('cases: 4 na home e clique abre o case', async ({ page }) => {
+    const cards = page.locator('#cases .card');
+    await expect(cards).toHaveCount(4);
+    await cards.nth(2).click();
+    await expect(page).toHaveURL(/\/cases\/case-03\//);
   });
 
   test('faixas: cópias escondidas, pausa e duração por largura', async ({ page }) => {
@@ -159,10 +143,10 @@ test.describe('home', () => {
     await expect(b).toHaveAttribute('aria-expanded', 'false');
     await expect(b).toBeFocused();
     await b.click();
-    await page.locator('#menu a', { hasText: 'Soluções' }).click();
+    await page.locator('#menu a', { hasText: 'Sobre' }).click();
     await expect(b).toHaveAttribute('aria-expanded', 'false');
-    await expect(page).toHaveURL(/#solucoes/);
-    const top = await page.locator('#solucoes').evaluate((e) => e.getBoundingClientRect().top);
+    await expect(page).toHaveURL(/#sobre/);
+    const top = await page.locator('#sobre').evaluate((e) => e.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(60); // abaixo do cabeçalho
   });
 });
