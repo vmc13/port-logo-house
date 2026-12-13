@@ -1,20 +1,23 @@
 ---
-// Marca (casa em balão de fala) redesenhada a partir do avatar do Instagram + wordmark provisório.
-// Versão final em arquivo: /public/assets/img/logo-mark.svg e logo-badge.svg.
+// Marca oficial: símbolo (casa em balão) + tipografia "logohouse". Paths em ./brand.ts.
+import { MARK, WORD } from './brand';
 interface Props { mark?: boolean; word?: boolean; size?: number }
 const { mark = true, word = true, size = 22 } = Astro.props;
 ---
 <span class="logo" style={`--s:${size}px`}>
   {mark && (
-    <svg class="mark" viewBox="150 105 530 635" aria-hidden="true" focusable="false">
-      <path fill="currentColor" fill-rule="evenodd" d="M170 295 490 125 660 210V720L490 610H170ZM290 365V495H540L625 550V320L490 255Z" />
+    <svg class="mark" viewBox={MARK.viewBox} aria-hidden="true" focusable="false">
+      <path fill="currentColor" fill-rule="evenodd" d={MARK.d} />
     </svg>
   )}
-  {word && <span class="word">logo<b>house</b></span>}
+  {word && (
+    <svg class="word" viewBox={WORD.viewBox} aria-hidden="true" focusable="false">
+      <path fill="currentColor" d={WORD.d} />
+    </svg>
+  )}
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--s); line-height: 1; color: currentColor; }
-  .mark { height: 1.2em; width: auto; color: var(--accent); flex: none; }
-  .word { font-weight: 400; letter-spacing: -0.04em; font-size: 1.05em; }
-  .word b { font-weight: 700; }
+  .logo { display: inline-flex; align-items: center; gap: 0.45em; font-size: var(--s); line-height: 1; color: currentColor; }
+  .mark { height: 1.25em; width: auto; color: var(--accent); flex: none; }
+  .word { height: 1.05em; width: auto; flex: none; }
 </style>

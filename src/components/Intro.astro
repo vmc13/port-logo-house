@@ -1,11 +1,12 @@
 ---
 import { site } from '../data/site';
 import Logo from './Logo.astro';
+import { MARK } from './brand';
 ---
 <div class="intro" id="intro" role="dialog" aria-label="Abertura Logo House" hidden>
   <div class="fallback" aria-hidden="true">
-    <svg class="house" viewBox="150 105 530 635" focusable="false">
-      <path class="roof" fill-rule="evenodd" d="M170 295 490 125 660 210V720L490 610H170ZM290 365V495H540L625 550V320L490 255Z" />
+    <svg class="house" viewBox={MARK.viewBox} focusable="false">
+      <path class="roof" fill-rule="evenodd" d={MARK.d} />
     </svg>
     <span class="wm"><Logo mark={false} size={34} /></span>
   </div>
