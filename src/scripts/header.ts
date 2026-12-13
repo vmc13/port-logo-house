@@ -14,6 +14,7 @@ export function initHeader() {
       if (mid >= b.top && mid <= b.bottom) light = true;
     });
     bar.classList.toggle('on-light', light);
+    bar.classList.toggle('scrolled', scrollY > 8);
   };
   update();
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
