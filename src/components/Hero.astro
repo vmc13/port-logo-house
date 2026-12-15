@@ -4,7 +4,7 @@ const external = site.cta.href.startsWith('http');
 ---
 <section class="hero" id="topo" data-theme="dark">
   <div class="container inner">
-    <h1 class="hero-in" style="--i:0">Criamos marcas autênticas com estratégia e propósito.</h1>
+    <h1 class="hero-in" style="--i:0">A casa onde marcas autênticas são construídas para se destacar.</h1>
     <p class="lede hero-in" style="--i:2">Cada projeto é único e pensado para conectar marcas às pessoas.</p>
     <div class="hero-in" style="--i:3">
       <a class="btn btn-glass" href={site.cta.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
@@ -15,12 +15,14 @@ const external = site.cta.href.startsWith('http');
 </section>
 <style>
   .hero {
-    background: #0f0f0f; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background: #0f0f0f; position: sticky; top: 0; z-index: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
     height: 100svh; min-height: 22rem;
     margin-top: calc(-1 * var(--header-h)); /* o fundo passa por baixo do cabeçalho */
     padding-block: var(--header-h) 2svh; /* centro óptico: compensa o cabeçalho */
   }
   /* tudo escala pelo menor lado da tela (vw ou svh), então cabe em qualquer tamanho e zoom */
+  /* transição no scroll: --p vai de 0 a 1 enquanto os Cases sobem por cima (script abaixo) */
+  .inner { transform: scale(calc(1 - var(--p, 0) * 0.25)); opacity: calc(1 - var(--p, 0)); filter: blur(calc(var(--p, 0) * 14px)); will-change: transform, opacity, filter; }
   .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   h1 { font-size: clamp(1.6rem, min(4.4vw, 7.5svh), 4rem); line-height: 1.06; letter-spacing: -0.01em; max-width: 18em; text-wrap: balance; }
   .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(4svh, 2.2rem); max-width: 50em; color: #f1f0ea; text-wrap: balance; }
@@ -32,3 +34,22 @@ const external = site.cta.href.startsWith('http');
   }
   @media (max-width: 400px) { .inner { padding-inline: 0.6rem; } }
 </style>
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // suaviza: --p persegue o progresso do scroll aos poucos (lerp) em vez de pular junto
+    let cur = 0, running = false;
+    const target = () => Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+    const tick = () => {
+      const t = target();
+      cur += (t - cur) * 0.12;
+      if (Math.abs(t - cur) < 0.001) cur = t;
+      const e = cur * cur * (3 - 2 * cur); // ease in-out
+      hero.style.setProperty('--p', String(e));
+      running = cur !== t;
+      if (running) requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', () => { if (!running) { running = true; requestAnimationFrame(tick); } }, { passive: true });
+    cur = target(); tick();
+  }
+</script>
