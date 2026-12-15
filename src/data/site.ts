@@ -25,7 +25,7 @@ export const site = {
   // Vídeo do hero no mobile (tela cheia, sem áudio). null = wordmark no lugar.
   heroVideo: null as string | null,
   // Imagem da seção Sobre. null = placeholder.
-  aboutImage: `${B}assets/img/sobre.svg` as string | null, // PROVISÓRIO: troque pela foto real
+  aboutImage: `${B}assets/img/sobre.webp` as string | null,
 };
 
 // Dados de demonstração (clientes, depoimentos, indicadores) só aparecem com PUBLIC_DEMO_DATA=1.
