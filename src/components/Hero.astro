@@ -27,9 +27,9 @@ const external = site.cta.href.startsWith('http');
   .inner { transform: scale(calc(1 - var(--p, 0) * 0.25)); opacity: calc(1 - var(--p, 0)); filter: blur(calc(var(--p, 0) * 14px)); will-change: transform, opacity, filter; }
   .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   h1 { font-size: clamp(1.6rem, min(4.4vw, 7.5svh), 4rem); line-height: 1.06; letter-spacing: -0.01em; max-width: 18em; text-wrap: balance; }
-  .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(4svh, 2.2rem); max-width: 50em; color: #f1f0ea; text-wrap: balance; }
+  .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(6.5svh, 3.4rem); max-width: 50em; color: #f1f0ea; text-wrap: balance; }
   .btn:hover { background: #2e2e2b; border-color: #4a4a46; }
-  .btn { background: #222220; border-color: #3a3a37; color: #fff; padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .btn { background: #222220; border-color: #3a3a37; color: var(--accent); padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
   /* desktop: subtítulo numa linha só, na mesma largura do título (fonte proporcional à do h1) */
   @media (min-width: 900px) { .lede { font-size: clamp(1rem, min(1.95vw, 3.3svh), 1.8rem); max-width: none; white-space: nowrap; } }
   @media (max-width: 640px) {
