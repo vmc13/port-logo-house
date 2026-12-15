@@ -20,6 +20,8 @@ const external = site.cta.href.startsWith('http');
     margin-top: calc(-1 * var(--header-h)); /* o fundo passa por baixo do cabeçalho */
     padding-block: var(--header-h) 2svh; /* centro óptico: compensa o cabeçalho */
   }
+  /* a hero fica presa no topo: as seções seguintes precisam ficar por cima dela */
+  :global(#conteudo > :not(.hero)) { position: relative; z-index: 1; }
   /* tudo escala pelo menor lado da tela (vw ou svh), então cabe em qualquer tamanho e zoom */
   /* transição no scroll: --p vai de 0 a 1 enquanto os Cases sobem por cima (script abaixo) */
   .inner { transform: scale(calc(1 - var(--p, 0) * 0.25)); opacity: calc(1 - var(--p, 0)); filter: blur(calc(var(--p, 0) * 14px)); will-change: transform, opacity, filter; }
