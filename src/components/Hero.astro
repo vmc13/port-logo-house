@@ -1,10 +1,8 @@
 ---
 import { site } from '../data/site';
-const bg = `url(${import.meta.env.BASE_URL}assets/img/hero-bg.webp)`;
 const external = site.cta.href.startsWith('http');
 ---
 <section class="hero" id="topo" data-theme="dark">
-  <div class="bg" aria-hidden="true" style={`--bg:${bg}`}></div>
   <div class="container inner">
     <h1 class="hero-in" style="--i:0">Criamos marcas autênticas com estratégia e propósito.</h1>
     <p class="lede hero-in" style="--i:2">Cada projeto é único e pensado para conectar marcas às pessoas.</p>
@@ -17,34 +15,16 @@ const external = site.cta.href.startsWith('http');
 </section>
 <style>
   .hero {
-    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background: #0f0f0f; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
     height: 100svh; min-height: 22rem;
     margin-top: calc(-1 * var(--header-h)); /* o fundo passa por baixo do cabeçalho */
     padding-block: var(--header-h) 2svh; /* centro óptico: compensa o cabeçalho */
   }
   /* tudo escala pelo menor lado da tela (vw ou svh), então cabe em qualquer tamanho e zoom */
-  .bg { position: absolute; inset: 0; z-index: -1; background:
-      var(--bg) center / cover no-repeat,
-      #0a0a09; }
   .inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   h1 { font-size: clamp(1.6rem, min(4.4vw, 7.5svh), 4rem); line-height: 1.06; letter-spacing: -0.01em; max-width: 18em; text-wrap: balance; }
   .lede { font-size: clamp(0.9rem, min(1.4vw, 2.4svh), 1.2rem); margin-block: min(3svh, 1.6rem) min(4svh, 2.2rem); max-width: 50em; color: #f1f0ea; text-wrap: balance; }
-  /* botão neon: amarelo elétrico que pisca como lâmpada falhando, com estouro de luz ocasional */
-  .btn {
-    position: relative; overflow: visible; padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    color: #1a1500; background: #fff200; border-color: #fffbb0;
-    box-shadow: 0 0 6px #fff200, 0 0 18px #fdde00, 0 0 42px rgba(253, 222, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.7);
-    animation: neon 3.2s linear infinite;
-  }
-  .btn:hover { background: #fffbb0; animation-duration: 0.6s; }
-  /* pisca irregular, com "estouro" de luz quando o raio cai */
-  @keyframes neon {
-    0%, 17%, 21%, 55%, 59%, 100% { box-shadow: 0 0 6px #fff200, 0 0 18px #fdde00, 0 0 42px rgba(253, 222, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.7); filter: brightness(1); }
-    18%, 20% { box-shadow: 0 0 2px #fdde00, 0 0 6px rgba(253, 222, 0, 0.4); filter: brightness(0.6); }
-    57% { box-shadow: 0 0 3px #fdde00, 0 0 10px rgba(253, 222, 0, 0.5); filter: brightness(0.7); }
-    78%, 80% { box-shadow: 0 0 14px #fff, 0 0 40px #fff200, 0 0 90px #fdde00, inset 0 0 16px #fff; filter: brightness(1.35); }
-  }
-  @media (prefers-reduced-motion: reduce) { .btn { animation: none; } }
+  .btn { padding: 0.85rem 1.6rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
   @media (max-width: 640px) {
     h1 { font-size: clamp(1.5rem, min(8.4vw, 5.5svh), 2.6rem); }
     .lede { font-size: clamp(0.9rem, min(4vw, 2.2svh), 1.05rem); }
